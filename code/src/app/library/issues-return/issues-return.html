@@ -1,0 +1,272 @@
+<app-breadcrumb mainPageTitle="Library" currentPage="Issues Return" btnText="Add Issues Return"
+    btnIconClass="ri-add-line" (btnClick)="openAddSidebar()">
+</app-breadcrumb>
+
+<div class="mt-24">
+    <div class="card h-100">
+        <div class="card-body p-0">
+            <app-pagination-table [data]="filteredIssuesData" #pager>
+                <!-- Projected: Table Controls -->
+                <div table-controls class="d-flex flex-wrap align-items-center gap-16">
+                    <!-- ========== Export ========== -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                <i class="ri-file-upload-line text-md line-height-1"></i>
+                                Export
+                            </span>
+                            <span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportPDF()">
+                                    <i class="ri-file-3-line"></i>
+                                    PDF
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportExcel()">
+                                    <i class="ri-file-excel-line"></i>
+                                    Excel
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ========== Search ========== -->
+                    <form class="navbar-search dt-search m-0" (submit)="$event.preventDefault()">
+                        <input type="text" class="dt-input bg-transparent radius-4" placeholder="Search..."
+                            [(ngModel)]="searchText" (input)="onSearchChange()" name="search" />
+
+                        <i class="ri-search-line icon"></i>
+                    </form>
+                </div>
+
+                <!-- Projected: Table -->
+                <table class="table bordered-table mb-0 data-table" id="dataTable" data-page-length='10'>
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">
+                                        S.L
+                                    </label>
+                                </div>
+                            </th>
+                            <th scope="col">Card No</th>
+                            <th scope="col">Issue To</th>
+                            <th scope="col">Class</th>
+                            <th scope="col">Book Name</th>
+                            <th scope="col">Number</th>
+                            <th scope="col">Issue Date</th>
+                            <th scope="col">Return Date</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let issue of pager.paginatedData; let i = index">
+
+                            <td>
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">
+                                        {{ ((pager.currentPage - 1) * pager.rowsPerPage + i +
+                                        1).toString().padStart(2,'0') }}
+                                    </label>
+                                </div>
+                            </td>
+
+                            <td>{{ issue.cardNo }}</td>
+
+                            <td>{{ issue.issueTo }}</td>
+
+                            <td>{{ issue.class }}</td>
+
+                            <td>{{ issue.bookName }}</td>
+
+                            <td>{{ issue.number }}</td>
+
+                            <td>{{ issue.issueDate }}</td>
+
+                            <td>{{ issue.returnDate }}</td>
+
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="text-primary-light text-xl" data-bs-toggle="dropdown"
+                                        data-bs-display="static" aria-expanded="false">
+                                        <i class="ri-more-2-fill"></i>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-menu-lg-end border p-12">
+                                        <li>
+                                            <button type="button" (click)="openReturnModal(issue)"
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                <i class="ri-arrow-go-back-line"></i>Book Return
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </app-pagination-table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Sidebar -->
+<div class="my-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100 translate-x-full duration-300"
+    [class.active]="showAddSidebar">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Add Book Issue</h5>
+        <button type="button" class="text-danger-600 text-lg d-flex" (click)="closeAddSidebar()">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form #addForm="ngForm" (ngSubmit)="submitAddIssue(addForm.value)" class="d-flex flex-column p-20">
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label for="libraryCardNo" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Library Card No
+                </label>
+                <input type="text" class="form-control" id="libraryCardNo" name="libraryCardNo" ngModel
+                    placeholder="Enter Library Card No" required>
+            </div>
+            <div class="col-sm-6">
+                <label for="memberClass" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Class
+                </label>
+                <select id="memberClass" class="form-control form-select" name="class" ngModel required>
+                    <option value="" disabled selected>Select Class</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                    <option value="4">Four</option>
+                    <option value="5">Five</option>
+                    <option value="6">Six</option>
+                    <option value="7">Seven</option>
+                    <option value="8">Eight</option>
+                    <option value="9">Nine</option>
+                    <option value="10">Ten</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="memberSection" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Section
+                </label>
+                <select id="memberSection" class="form-control form-select" name="section" ngModel required>
+                    <option value="" disabled selected>Select Section</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="memberStudent" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Student
+                </label>
+                <input type="text" class="form-control" id="memberStudent" name="student" ngModel
+                    placeholder="Enter Student Name" required>
+            </div>
+            <div class="col-sm-6">
+                <label for="selectSubject" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Select Subject
+                </label>
+                <select id="selectSubject" class="form-control form-select" name="selectSubject" ngModel required>
+                    <option value="" disabled selected>Select a Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="selectBook" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Book
+                </label>
+                <select id="selectBook" class="form-control form-select" name="selectBook" ngModel required>
+                    <option value="" disabled selected>Select a book</option>
+                    <option value="The Little Prince">The Little Prince</option>
+                    <option value="To Kill a Mockingbird">To Kill a Mockingbird</option>
+                    <option value="1984">1984</option>
+                    <option value="Pride and Prejudice">Pride and Prejudice</option>
+                    <option value="The Great Gatsby">The Great Gatsby</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="issueDate" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Issue Date
+                </label>
+                <input type="date" class="form-control" id="issueDate" name="issueDate" ngModel required>
+            </div>
+            <div class="col-sm-6">
+                <label for="returnDate" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Return Date
+                </label>
+                <input type="date" class="form-control" id="returnDate" name="returnDate" ngModel required>
+            </div>
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="button" (click)="closeAddSidebar()"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="!addForm.valid"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8 max-w-156-px w-100">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" [class.active]="showAddSidebar || showReturnModal" (click)="closeAddSidebar()"></div>
+
+<!-- Return Book Modal -->
+<div class="modal fade" [class.show]="showReturnModal" [style.display]="showReturnModal ? 'block' : 'none'"
+    tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-sm modal-dialog-centered max-w-340-px">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-body pt-32 px-36 pb-24 text-center" *ngIf="selectedIssue">
+                <span class="mb-16 fs-1 line-height-1 text-primary-600">
+                    <i class="ri-book-open-line"></i>
+                </span>
+                <h6 class="text-lg fw-semibold text-primary-light mb-8">
+                    Are you sure you want to Return this book?
+                </h6>
+                <p class="text-secondary-light mb-4">
+                    <strong>{{ selectedIssue.bookName }}</strong>
+                </p>
+                <p class="text-secondary-light mb-16 text-sm">
+                    Issued to: {{ selectedIssue.issueTo }}
+                </p>
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-24">
+                    <button type="button" (click)="closeReturnModal()"
+                        class="flex-grow-1 border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-24 py-11 radius-8">
+                        No
+                    </button>
+                    <button type="button" (click)="confirmReturn()"
+                        class="flex-grow-1 btn btn-primary-600 border border-primary-600 text-md px-16 py-12 radius-8">
+                        Yes, Return
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

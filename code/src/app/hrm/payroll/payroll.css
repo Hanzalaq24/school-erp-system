@@ -1,0 +1,53 @@
+/* Sidebar Base Styles */
+.my-sidebar {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    visibility: hidden;
+    display: block;
+    z-index: 2001 !important;
+}
+
+/* Sidebar Active Styles */
+.my-sidebar.active {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+}
+
+/* Overlay Styles */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Force Bootstrap Modal to be on top */
+.modal-backdrop {
+    z-index: 999 !important;
+}
+
+.modal {
+    z-index: 1055 !important;
+}
+
+/* Ensure data table wrapper matches other pages */
+.dataTable-wrapper .data-table thead tr th {
+    padding: 14px 24px !important;
+}
+
+.dataTable-wrapper .data-table tbody tr td {
+    padding: 14px 24px !important;
+}

@@ -1,0 +1,641 @@
+<app-breadcrumb mainPageTitle="Edit Student" middleText="Student" middleLink="/students/list"
+    currentPage="Edit Student">
+</app-breadcrumb>
+
+
+<form action="#" class="mt-24">
+    <div class="row gy-3">
+
+        <div class="col-lg-12">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Personal Info</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <!-- Academic Year -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">
+                                Academic Year <span class="text-danger-600">*</span>
+                            </label>
+                            <select class="form-control form-select" [(ngModel)]="student.academicYear"
+                                name="academicYear" required>
+                                <option value="Jun 2025/2026">Jun 2025/2026</option>
+                                <option value="Jun 2026/2027">Jun 2026/2027</option>
+                                <option value="Jun 2027/2028">Jun 2027/2028</option>
+                                <option value="Jun 2028/2029">Jun 2028/2029</option>
+                            </select>
+                        </div>
+
+                        <!-- Class -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Class
+                                *</label>
+                            <select class="form-control form-select" [(ngModel)]="student.classSelection"
+                                name="classSelection" required>
+                                <option value="" disabled>Select a class</option>
+                                <option value="Primary">Primary</option>
+                                <option value="High school">High school</option>
+                                <option value="College">College</option>
+                            </select>
+                        </div>
+
+                        <!-- Section -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Section
+                                *</label>
+                            <select class="form-control form-select" [(ngModel)]="student.section" name="section"
+                                required>
+                                <option value="" disabled>Select section</option>
+                                <option value="Science">Science</option>
+                                <option value="Art">Art</option>
+                                <option value="Commerce">Commerce</option>
+                            </select>
+                        </div>
+
+                        <!-- Roll -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Roll
+                                Number</label>
+                            <input class="form-control" [(ngModel)]="student.rollNumber" name="rollNumber"
+                                placeholder="Enter Your rollNumber">
+                        </div>
+
+                        <!-- Admission -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Admission No
+                                *</label>
+                            <input class="form-control" [(ngModel)]="student.admissionNo" name="admissionNo"
+                                placeholder="Enter admission number" required>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Full Name
+                                *</label>
+                            <input class="form-control" [(ngModel)]="student.fullName" name="fullName"
+                                placeholder="Enter your Full Name" required>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Category
+                                *</label>
+                            <input class="form-control" [(ngModel)]="student.category" name="category"
+                                placeholder="Select a Category" required>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Gender</label>
+                            <select class="form-control form-select" [(ngModel)]="student.gender" name="gender">
+                                <option value="" disabled>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <!-- DOB -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Date Of Birth
+                                *</label>
+                            <input type="date" class="form-control" [(ngModel)]="student.dob" name="dob" required>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Phone
+                                *</label>
+                            <input class="form-control" [(ngModel)]="student.phone" name="phone"
+                                placeholder="Enter Your Phone Number" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Email
+                                *</label>
+                            <input class="form-control" [(ngModel)]="student.email" name="email"
+                                placeholder="Enter Your Email" required>
+                        </div>
+
+                        <!-- Photo -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Student Photo
+                                *</label>
+                            <div
+                                class="drop-zone height-44-px p-4 d-flex justify-content-center align-items-center text-center fw-medium cursor-pointer border border-neutral-400 radius-8 border-dashed">
+                                <span class="drop-zone__prompt">Drag & drop a file here or click</span>
+                                <input type="file" class="drop-zone__input" (change)="onFileChange($event)">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Parent & Guardian Info</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <!-- Father -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Fathers
+                                Name</label>
+                            <input class="form-control" [(ngModel)]="student.father.name" name="fatherName"
+                                placeholder="Enter Father Name">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Phone
+                                Number</label>
+                            <input class="form-control" [(ngModel)]="student.father.phone" name="fatherPhone"
+                                placeholder="Enter Father Number">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Father
+                                Occupation</label>
+                            <input class="form-control" [(ngModel)]="student.father.occupation" name="fatherOccupation"
+                                placeholder="Enter Father Occupation">
+                        </div>
+
+                        <!-- Photo -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Father Photo
+                                *</label>
+                            <div
+                                class="drop-zone height-44-px p-4 d-flex justify-content-center align-items-center text-center fw-medium cursor-pointer border border-neutral-400 radius-8 border-dashed">
+                                <span class="drop-zone__prompt">Drag & drop a file here or click</span>
+                                <input type="file" class="drop-zone__input" (change)="onFileChange($event)">
+                            </div>
+                        </div>
+
+                        <!-- Mother -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Mothers
+                                Name</label>
+                            <input class="form-control" [(ngModel)]="student.mother.name" name="motherName"
+                                placeholder="Enter Mother Name">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Phone
+                                Number</label>
+                            <input class="form-control" [(ngModel)]="student.mother.phone" name="motherPhone"
+                                placeholder="Enter Mother Number">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Mother
+                                Occupation</label>
+                            <input class="form-control" [(ngModel)]="student.mother.occupation" name="motherOccupation"
+                                placeholder="Enter Mother Occupation">
+                        </div>
+
+                        <!-- Photo -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Mother Photo
+                                *</label>
+                            <div
+                                class="drop-zone height-44-px p-4 d-flex justify-content-center align-items-center text-center fw-medium cursor-pointer border border-neutral-400 radius-8 border-dashed">
+                                <span class="drop-zone__prompt">Drag & drop a file here or click</span>
+                                <input type="file" class="drop-zone__input" (change)="onFileChange($event)">
+                            </div>
+                        </div>
+
+                        <!-- Guardian Type -->
+                        <div class="col-12 mt-3">
+                            <span class="text-lg fw-bold text-primary-light mb-8 d-inline-block">Select a
+                                Guardian</span>
+
+                            <div class="d-flex gap-28 flex-wrap">
+                                <label class="form-check d-flex gap-2">
+                                    <input class="form-check-input" type="radio" [(ngModel)]="student.guardianType"
+                                        name="guardianType" value="Father"> Father
+                                </label>
+                                <label class="form-check d-flex gap-2">
+                                    <input class="form-check-input" type="radio" [(ngModel)]="student.guardianType"
+                                        name="guardianType" value="Mother"> Mother
+                                </label>
+                                <label class="form-check d-flex gap-2">
+                                    <input class="form-check-input" type="radio" [(ngModel)]="student.guardianType"
+                                        name="guardianType" value="Other"> Others
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Guardian Info -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Guardian
+                                Name</label>
+                            <input class="form-control" [(ngModel)]="student.guardian.name" name="guardianName"
+                                placeholder="Enter Gaurdian Name">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Guardian
+                                Email</label>
+                            <input class="form-control" [(ngModel)]="student.guardian.email" name="guardianEmail"
+                                placeholder="Enter Gaurdian Email">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Guardian
+                                Phone</label>
+                            <input class="form-control" [(ngModel)]="student.guardian.phone" name="guardianPhone"
+                                placeholder="Enter Gaurdian Number">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Guardian
+                                Occupation</label>
+                            <input class="form-control" [(ngModel)]="student.guardian.occupation"
+                                name="guardianOccupation" placeholder="Enter Gaurdian Occupation">
+                        </div>
+
+                        <div class="col-xl-9 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Guardian
+                                Address</label>
+                            <input class="form-control" [(ngModel)]="student.guardian.address" name="guardianAddress"
+                                placeholder="Enter Gaurdian Address">
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <label class="text-sm fw-semibold text-primary-light mb-8 d-inline-block">Guardian Photo
+                                *</label>
+                            <div
+                                class="drop-zone height-44-px p-4 d-flex justify-content-center align-items-center text-center fw-medium cursor-pointer border border-neutral-400 radius-8 border-dashed">
+                                <span class="drop-zone__prompt">Drag & drop a file here or click</span>
+                                <input type="file" class="drop-zone__input" (change)="onFileChange($event)">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Medical Details</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <!-- Blood Group -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label for="bloodGroup"
+                                    class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Blood Group
+                                </label>
+
+                                <select id="bloodGroup" class="form-control form-select" name="bloodGroup"
+                                    [(ngModel)]="medical.bloodGroup">
+
+                                    <option value="" disabled>Select blood group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="AB-">AB-</option>
+
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Height -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label for="medicalHeight"
+                                    class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Height
+                                </label>
+
+                                <input type="text" class="form-control" id="medicalHeight" placeholder="Enter height"
+                                    name="height" [(ngModel)]="medical.height">
+                            </div>
+                        </div>
+
+                        <!-- Weight -->
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label for="medicalWeight"
+                                    class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Weight
+                                </label>
+
+                                <input type="text" class="form-control" id="medicalWeight" placeholder="Enter Weight"
+                                    name="weight" [(ngModel)]="medical.weight">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-12">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Bank Details</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Bank Account Number
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter bank account number"
+                                    [(ngModel)]="bank.accountNumber" name="bankAccountNumber">
+                            </div>
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Bank Name
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter bank name"
+                                    [(ngModel)]="bank.bankName" name="bankName">
+                            </div>
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    IFSC Code
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter IFSC Code"
+                                    [(ngModel)]="bank.ifscCode" name="ifscCode">
+                            </div>
+                        </div>
+
+                        <div class="col-xxl-3 col-xl-4 col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    National Identification Number
+                                </label>
+                                <input type="text" class="form-control"
+                                    placeholder="Enter national identification number" [(ngModel)]="bank.nationalId"
+                                    name="nationalId">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Optional check -->
+                    <!-- <pre>{{ bank | json }}</pre> -->
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-6">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Previous School Details</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    School Name
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter School Name"
+                                    [(ngModel)]="previousSchool.schoolName" name="previousSchoolName">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Address
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter Address"
+                                    [(ngModel)]="previousSchool.address" name="previousSchoolAddress">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Optional debug -->
+                    <!-- <pre>{{ previousSchool | json }}</pre> -->
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-6">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Address</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Current Address
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter Current Address"
+                                    [(ngModel)]="address.current" name="currentAddress">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Permanent Address
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter Permanent Address"
+                                    [(ngModel)]="address.permanent" name="permanentAddress">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-6">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Hostel Details</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Hostel
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter Hostel"
+                                    [(ngModel)]="hostel.name" name="hostelName">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Room No
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter Room No"
+                                    [(ngModel)]="hostel.roomNo" name="hostelRoomNo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-6">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Upload Documents</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Doc Name
+                                </label>
+                                <input type="text" class="form-control" placeholder="Enter Doc Name"
+                                    [(ngModel)]="documents.docName" name="docName">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Guardian Photo <span class="text-danger-600">*</span>
+                                </label>
+
+                                <div
+                                    class="drop-zone height-44-px p-4 d-flex justify-content-center align-items-center text-center fw-medium text-md cursor-pointer border border-neutral-400 radius-8 border-dashed bg-hover-neutral-200">
+
+                                    <span class="drop-zone__prompt">Darg & drop a file here or click</span>
+
+                                    <input type="file" class="drop-zone__input" (change)="onFileChange($event)">
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-12">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Student Details</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+                        <div class="col-sm-12">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Details
+                                </label>
+                                <textarea class="form-control" placeholder="Enter details"
+                                    [(ngModel)]="students.details" name="studentDetails"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-12">
+            <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+                <div
+                    class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center justify-content-between">
+                    <h6 class="text-lg fw-semibold mb-0">Login Details</h6>
+                </div>
+
+                <div class="card-body p-20">
+                    <div class="row gy-3">
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Email <span class="text-danger-600">*</span>
+                                </label>
+                                <input type="email" class="form-control" placeholder="Enter Email"
+                                    [(ngModel)]="login.email" name="loginEmail">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                                    Password <span class="text-danger-600">*</span>
+                                </label>
+
+                                <div class="position-relative">
+                                    <input [type]="showPassword ? 'text' : 'password'" class="form-control"
+                                        placeholder="Enter your password" [(ngModel)]="login.password"
+                                        name="loginPassword">
+
+                                    <span
+                                        class="toggle-password ri-eye-line cursor-pointer position-absolute end-0 top-50 translate-middle-y me-16 text-secondary-light"
+                                        (click)="togglePassword()">
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+
+                <button type="reset" (click)="onReset()"
+                    class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                    Cancel
+                </button>
+
+                <button type="submit" (click)="onSubmit()"
+                    class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8">
+                    Save Changes
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</form>

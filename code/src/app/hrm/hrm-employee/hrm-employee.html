@@ -1,0 +1,235 @@
+<app-breadcrumb mainPageTitle="Employee List" middleText="HRM" middleLink="/hrm/employees" currentPage="Add Employee"
+    btnText="Add Employee" btnIconClass="ri-user-add-line" btnLink="/students/add">
+</app-breadcrumb>
+
+<div class="mt-24">
+    <div class="card h-100">
+        <div class="card-body p-0">
+            <app-pagination-table [data]="filteredData" #paginationTable>
+
+                <!-- Table Controls (Projected) -->
+                <div table-controls class="d-flex flex-wrap align-items-center gap-16">
+
+                    <!-- Export Dropdown -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20 "
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                <i class="ri-file-upload-line text-md line-height-1"></i>
+                                Export
+                            </span>
+                            <span class="">
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                    <i class="ri-file-3-line"></i>
+                                    PDF
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                    <i class="ri-file-excel-line"></i>
+                                    Excel
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Search Input -->
+                    <form class="navbar-search dt-search m-0" [formGroup]="searchControl">
+                        <input type="text" class="dt-input bg-transparent radius-4" aria-controls="dataTable"
+                            formControlName="searchText" placeholder="Search...">
+                        <iconify-icon icon="ion:search-outline" class="icon"></iconify-icon>
+                    </form>
+
+                    <!-- Filter Dropdown -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                            data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                Filter
+                            </span>
+                            <span class="">
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+                        <div class="dropdown-menu border bg-base shadow dropdown-menu-lg p-0">
+                            <div class="d-flex align-items-center justify-content-between border-bottom py-8 px-16">
+                                <span class="fw-semibold text-lg text-primary-light">Filter</span>
+                                <button type="button" data-bs-toggle="dropdown">
+                                    <i class="ri-close-large-line"></i>
+                                </button>
+                            </div>
+
+                            <form class="p-16" [formGroup]="filterForm">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="subject"
+                                            class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Subject</label>
+                                        <select id="subject" class="form-control form-select" formControlName="subject">
+                                            <option value="Select Subject">Select Subject</option>
+                                            <option *ngFor="let subject of subjects" [value]="subject">{{ subject }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="status"
+                                            class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Status</label>
+                                        <select id="status" class="form-control form-select" formControlName="status">
+                                            <option value="Select Status">Select Status</option>
+                                            <option value="Active">Active</option>
+                                            <option value="Inactive">Inactive</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <button type="button" (click)="resetFilter()"
+                                            class="btn btn-danger-200 text-danger-600 w-100">Reset</button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button type="button" (click)="applyFilter()"
+                                            class="btn btn-primary-600 w-100">Apply</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <table class="table bordered-table mb-0 data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox"
+                                        (change)="toggleSelectAll($event, paginationTable.paginatedData)">
+                                    <label class="form-check-label">
+                                        S.L
+                                    </label>
+                                </div>
+                            </th>
+                            <th scope="col">ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Subject</th>
+                            <th scope="col">Class</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone Number</th>
+                            <th scope="col">Join Date</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let employee of paginationTable.paginatedData; let i = index">
+                            <td>
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox" [checked]="employee.selected">
+                                    <label class="form-check-label">
+                                        {{ (paginationTable.currentPage - 1) * paginationTable.rowsPerPage + i + 1 }}
+                                    </label>
+                                </div>
+                            </td>
+                            <td><span class="text-primary-600">{{ employee.id }}</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img [src]="employee.image" alt="{{ employee.name }}"
+                                        class="flex-shrink-0 me-12 radius-8">
+                                    <div class="">
+                                        <h6 class="text-md mb-0 fw-medium flex-grow-1">{{ employee.name }}</h6>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ employee.subject }}</td>
+                            <td>{{ employee.class }}</td>
+                            <td>{{ employee.email }}</td>
+                            <td>{{ employee.phone }}</td>
+                            <td>{{ employee.joinDate }}</td>
+                            <td>
+                                <span class="px-24 py-4 radius-4 fw-medium text-sm"
+                                    [ngClass]="{'bg-success-100 text-success-600': employee.status === 'Active', 'bg-danger-100 text-danger-600': employee.status === 'Inactive'}">
+                                    {{ employee.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="text-primary-light text-xl" data-bs-toggle="dropdown"
+                                        data-bs-display="static" aria-expanded="false">
+                                        <iconify-icon icon="tabler:dots-vertical"></iconify-icon>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-lg-end border p-12">
+                                        <li>
+                                            <a href="javascript:void(0)"
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                <i class="ri-user-3-line"></i>
+                                                View Student
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:void(0)"
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                <i class="ri-edit-2-line"></i>
+                                                Edit
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <button
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                <i class="ri-error-warning-line"></i>
+                                                Inactive
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6"
+                                                (click)="openDeleteModal()"><i
+                                                    class="ri-delete-bin-6-line"></i>Delete</button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </app-pagination-table>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" [class.active]="showDeleteModal" (click)="closeDeleteModal()"></div>
+
+<!-- Modal Delete Event start -->
+<div class="modal fade" [class.show]="showDeleteModal" [style.display]="showDeleteModal ? 'block' : 'none'"
+    tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog modal-dialog-centered max-w-340-px">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-body pt-32 px-36 pb-24 text-center">
+                <span class="mb-16 fs-1 line-height-1 text-danger">
+                    <iconify-icon icon="fluent:delete-24-regular" class="menu-icon"></iconify-icon>
+                </span>
+                <h6 class="text-lg fw-semibold text-primary-light mb-0">Are your sure you want to Suspend this teacher
+                </h6>
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-24">
+                    <button type="reset"
+                        class="flex-grow-1 border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-24 py-11 radius-8"
+                        (click)="closeDeleteModal()">
+                        Cancel
+                    </button>
+                    <button type="button"
+                        class="flex-grow-1 btn btn-primary-600 border border-primary-600 text-md px-16 py-12 radius-8"
+                        (click)="closeDeleteModal()">
+                        Yes, Suspend
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Delete Event end -->

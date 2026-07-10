@@ -1,0 +1,119 @@
+<app-breadcrumb mainPageTitle="Subscription Plan" currentPage="Subscription Plan"></app-breadcrumb>
+
+<div class="mt-24">
+    <div class="card h-100 p-0 radius-12 overflow-hidden">
+        <div class="card-body p-40">
+            <div class="row justify-content-center">
+                <div class="col-xxl-10">
+                    <div class="text-center">
+                        <h4 class="mb-0">Simple, Transparent Pricing</h4>
+                    </div>
+
+                    <div class="pricing-tab">
+                        <div
+                            class="form-switch switch-primary d-flex align-items-center gap-3 mt-28 justify-content-center">
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light"
+                                for="isAnnually">Monthly</label>
+                            <input class="form-check-input choose-plan-input" type="checkbox" role="switch"
+                                id="isAnnually" [(ngModel)]="isAnnually">
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light"
+                                for="isAnnually">Annually</label>
+                        </div>
+                    </div>
+
+                    <div class="row gy-4 mt-24">
+                        <div class="col-xxl-4 col-sm-6" *ngFor="let plan of pricingPlans">
+                            <div class="pricing-plan position-relative radius-24 overflow-hidden border"
+                                [ngClass]="plan.isPopular ? 'featured-item bg-primary-600 text-white z-1' : 'bg-base'">
+
+                                <img *ngIf="plan.isPopular" src="assets/images/icons/pricing-shape.png" alt="Image"
+                                    class="position-absolute end-0 top-10 z-n1">
+                                <span *ngIf="plan.isPopular"
+                                    class="bg-white bg-opacity-25 text-white radius-24 py-8 px-24 text-sm position-absolute end-0 top-0 z-1 rounded-start-top-0 rounded-end-bottom-0">Popular</span>
+
+                                <div class="d-flex align-items-center gap-16">
+                                    <span
+                                        class="w-72-px h-72-px d-flex justify-content-center align-items-center radius-16"
+                                        [ngClass]="plan.isPopular ? 'bg-base' : 'bg-primary-50'">
+                                        <img [src]="plan.icon" alt="Image">
+                                    </span>
+                                    <div class="">
+                                        <span class="fw-medium text-md"
+                                            [ngClass]="plan.isPopular ? 'text-white' : 'text-secondary-light'">
+                                            {{ plan.target }}
+                                        </span>
+                                        <h6 class="mb-0" [ngClass]="plan.isPopular ? 'text-white' : ''">
+                                            {{ plan.name }}
+                                        </h6>
+                                    </div>
+                                </div>
+
+                                <p class="mt-16 mb-0 mb-28"
+                                    [ngClass]="plan.isPopular ? 'text-white' : 'text-secondary-light'">
+                                    {{ plan.description }}
+                                </p>
+
+                                <h3 class="mb-24" [ngClass]="plan.isPopular ? 'text-white' : ''">
+                                    ${{ isAnnually ? plan.annuallyPrice : plan.monthlyPrice }}
+                                    <span class="fw-medium text-md"
+                                        [ngClass]="plan.isPopular ? 'text-white' : 'text-secondary-light'">
+                                        /{{ isAnnually ? 'annually' : 'monthly' }}
+                                    </span>
+                                </h3>
+
+                                <span class="mb-20 fw-medium">What's included</span>
+
+                                <ul>
+                                    <li class="d-flex align-items-center gap-16 mb-16"
+                                        *ngFor="let feature of plan.features">
+                                        <span
+                                            class="w-24-px h-24-px d-flex justify-content-center align-items-center rounded-circle"
+                                            [ngClass]="plan.isPopular ? 'bg-white text-primary-600' : 'bg-primary-600 text-white'">
+                                            <iconify-icon icon="iconamoon:check-light" class="text-lg"></iconify-icon>
+                                        </span>
+                                        <span class="text-lg"
+                                            [ngClass]="plan.isPopular ? 'text-white' : 'text-secondary-light'">
+                                            {{ feature.text }}
+                                        </span>
+                                    </li>
+                                </ul>
+
+                                <button type="button"
+                                    class="text-center border text-sm btn-sm px-12 py-10 w-100 radius-8 mt-28"
+                                    [ngClass]="plan.isPopular ? 'bg-white text-primary-600 border-white' : 'bg-primary-600 bg-hover-primary-700 text-white border-primary-600'"
+                                    data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    Get started
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border-bottom border-neutral-200">
+                <h5 class="modal-title fs-5" id="exampleModalLabel">Subscribe Now</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24 text-center">
+                <div
+                    class="w-80-px h-80-px bg-success-100 text-success-600 rounded-circle d-inline-flex justify-content-center align-items-center mb-16">
+                    <iconify-icon icon="iconamoon:check-bold" class="text-4xl"></iconify-icon>
+                </div>
+                <h4>Thank You!</h4>
+                <p class="text-secondary-light">You have successfully chosen your subscription plan. A representative
+                    will contact you soon for further details.</p>
+            </div>
+            <div class="modal-footer py-16 px-24 border-top border-neutral-200">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary-600">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,278 @@
+<app-breadcrumb mainPageTitle="Library" currentPage="Members Details">
+</app-breadcrumb>
+
+<div class="mt-24">
+    <div class="card h-100">
+        <div class="card-body p-24">
+            <div class="d-flex gap-32 flex-md-row flex-column">
+                <div class="max-w-300-px w-100 text-center">
+                    <figure class="mb-20 w-120-px h-120-px mx-auto rounded-circle overflow-hidden">
+                        <img [src]="memberInfo.avatar" [alt]="memberInfo.name" class="w-100 h-100 object-fit-cover">
+                    </figure>
+                    <h2 class="h6 text-primary-light mb-4 fw-semibold">{{ memberInfo.name }}</h2>
+                    <p class="mb-0">Admission No: <span class="text-primary-600 fw-semibold">{{ memberInfo.admissionNo
+                            }}</span>
+                    </p>
+                    <div class="mt-32 d-flex gap-16 w-100">
+                        <button type="button" (click)="openSuspendModal()"
+                            class="btn border fw-medium border-danger-600 bg-hover-danger-200 text-danger-600 text-md d-flex justify-content-center align-items-center gap-8 flex-grow-1 px-12 py-8 radius-8">
+                            <span class="d-flex text-lg">
+                                <i class="ri-delete-bin-2-line"></i>
+                            </span>
+                            Suspend
+                        </button>
+                        <button type="button" (click)="editMember()"
+                            class="btn btn-primary-600 border fw-medium border-primary-600 text-md d-flex justify-content-center align-items-center gap-8 flex-grow-1 px-12 py-8 radius-8">
+                            <span class="d-flex text-lg">
+                                <i class="ri-edit-line"></i>
+                            </span>
+                            Edit
+                        </button>
+                    </div>
+                </div>
+                <div class="">
+                    <span class="h-100 w-1-px bg-neutral-200"></span>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="pb-16 border-bottom d-flex align-items-center justify-content-between gap-20">
+                        <h3 class="h6 text-primary-light text-lg mb-0 fw-semibold">Personal Info</h3>
+                    </div>
+                    <div class="mt-16 d-flex flex-column gap-8">
+                        <div class="d-flex gap-4">
+                            <span class="fw-semibold text-sm text-primary-light w-110-px">Class</span>
+                            <span class="fw-normal text-sm text-secondary-light">: {{ memberInfo.class }}</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="fw-semibold text-sm text-primary-light w-110-px">Section</span>
+                            <span class="fw-normal text-sm text-secondary-light">: {{ memberInfo.section }}</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="fw-semibold text-sm text-primary-light w-110-px">Join Date</span>
+                            <span class="fw-normal text-sm text-secondary-light">: {{ memberInfo.joinDate }}</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="fw-semibold text-sm text-primary-light w-110-px">Gender</span>
+                            <span class="fw-normal text-sm text-secondary-light">: {{ memberInfo.gender }}</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="fw-semibold text-sm text-primary-light w-110-px">Phone Number</span>
+                            <span class="fw-normal text-sm text-primary-600">: {{ memberInfo.phoneNumber }}</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="fw-semibold text-sm text-primary-light w-110-px">Email</span>
+                            <span class="fw-normal text-sm text-primary-600">: {{ memberInfo.email }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-16">
+        <div class="shadow-1 radius-12 bg-base h-100 overflow-hidden">
+            <div class="card-header bg-base py-10 px-20 d-flex align-items-center justify-content-between">
+                <h6 class="text-lg fw-semibold mb-0">Book Issued</h6>
+                <button type="button" (click)="openAddIssueSidebar()"
+                    class="btn btn-primary-600 d-flex align-items-center gap-6 py-8 text-sm">
+                    <span class="d-flex text-sm">
+                        <i class="ri-add-large-line"></i>
+                    </span>
+                    Add Issue Book
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <app-pagination-table [data]="filteredBooksData" #pager>
+                    <!-- Projected: Table Controls -->
+                    <div table-controls class="d-flex flex-wrap align-items-center gap-24 justify-content-between">
+                        <!-- ========== Search ========== -->
+                        <form class="navbar-search dt-search m-0" (submit)="$event.preventDefault()">
+                            <input type="text" class="dt-input bg-transparent radius-4" placeholder="Search..."
+                                [(ngModel)]="searchText" (input)="onSearchChange()" name="search" />
+                            <i class="ri-search-line icon"></i>
+                        </form>
+                    </div>
+
+                    <!-- Projected: Table -->
+                    <table class="table bordered-table mb-0 table-heading-dark-mode w-100 data-table" id="dataTable"
+                        data-page-length='10'>
+                        <thead>
+                            <tr>
+                                <th scope="col">
+                                    <div class="form-check style-check d-flex align-items-center">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            S.L
+                                        </label>
+                                    </div>
+                                </th>
+                                <th scope="col">Book Name</th>
+                                <th scope="col">Number</th>
+                                <th scope="col">Issue Date</th>
+                                <th scope="col">Return Date</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let book of pager.paginatedData; let i = index">
+                                <td>
+                                    <div class="form-check style-check d-flex align-items-center">
+                                        <input class="form-check-input" type="checkbox">
+                                        <label class="form-check-label">
+                                            {{ ((pager.currentPage - 1) * pager.rowsPerPage + i +
+                                            1).toString().padStart(2,'0') }}
+                                        </label>
+                                    </div>
+                                </td>
+                                <td>{{ book.bookName }}</td>
+                                <td>{{ book.number }}</td>
+                                <td>{{ book.issueDate }}</td>
+                                <td>{{ book.returnDate }}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="text-primary-light text-xl"
+                                            data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                            <i class="ri-more-2-fill"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-lg-end border p-12">
+                                            <li>
+                                                <button type="button" (click)="openReturnModal(book)"
+                                                    class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                    <i class="ri-arrow-go-back-line"></i>Book Return
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </app-pagination-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Issue Book Sidebar -->
+<div class="my-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100 translate-x-full duration-300"
+    [class.active]="showAddIssueSidebar">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Add Book Issue</h5>
+        <button type="button" class="text-danger-600 text-lg d-flex" (click)="closeAddIssueSidebar()">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form #issueForm="ngForm" (ngSubmit)="submitAddBookIssue(issueForm.value)" class="d-flex flex-column p-20">
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label for="selectSubject" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Select Subject
+                </label>
+                <select id="selectSubject" class="form-control form-select" name="selectSubject" ngModel required>
+                    <option value="" disabled selected>Select a Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="selectBook" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Book
+                </label>
+                <select id="selectBook" class="form-control form-select" name="selectBook" ngModel required>
+                    <option value="" disabled selected>Select a book</option>
+                    <option value="The Little Prince">The Little Prince</option>
+                    <option value="To Kill a Mockingbird">To Kill a Mockingbird</option>
+                    <option value="1984">1984</option>
+                    <option value="Pride and Prejudice">Pride and Prejudice</option>
+                    <option value="The Great Gatsby">The Great Gatsby</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="issueDate" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Issue Date
+                </label>
+                <input type="date" class="form-control" id="issueDate" name="issueDate" ngModel required>
+            </div>
+            <div class="col-sm-6">
+                <label for="returnDate" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Return Date
+                </label>
+                <input type="date" class="form-control" id="returnDate" name="returnDate" ngModel required>
+            </div>
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="button" (click)="closeAddIssueSidebar()"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="!issueForm.valid"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8 max-w-156-px w-100">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" [class.active]="showAddIssueSidebar || showSuspendModal || showReturnModal"
+    (click)="closeAddIssueSidebar()"></div>
+
+<!-- Suspend Modal -->
+<div class="modal fade" [class.show]="showSuspendModal" [style.display]="showSuspendModal ? 'block' : 'none'"
+    tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-sm modal-dialog-centered max-w-340-px">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-body pt-32 px-36 pb-24 text-center">
+                <span class="mb-16 fs-1 line-height-1 text-danger">
+                    <i class="ri-delete-bin-6-line"></i>
+                </span>
+                <h6 class="text-lg fw-semibold text-primary-light mb-0">
+                    Are you sure you want to Suspend this Student?
+                </h6>
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-24">
+                    <button type="button" (click)="closeSuspendModal()"
+                        class="flex-grow-1 border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-24 py-11 radius-8">
+                        Cancel
+                    </button>
+                    <button type="button" (click)="confirmSuspend()"
+                        class="flex-grow-1 btn btn-primary-600 border border-primary-600 text-md px-16 py-12 radius-8">
+                        Yes, Suspend
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Return Book Modal -->
+<div class="modal fade" [class.show]="showReturnModal" [style.display]="showReturnModal ? 'block' : 'none'"
+    tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-sm modal-dialog-centered max-w-340-px">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-body pt-32 px-36 pb-24 text-center" *ngIf="selectedBook">
+                <span class="mb-16 fs-1 line-height-1 text-primary-600">
+                    <i class="ri-book-open-line"></i>
+                </span>
+                <h6 class="text-lg fw-semibold text-primary-light mb-8">
+                    Are you sure you want to Return this book?
+                </h6>
+                <p class="text-secondary-light mb-16">
+                    <strong>{{ selectedBook.bookName }}</strong>
+                </p>
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-24">
+                    <button type="button" (click)="closeReturnModal()"
+                        class="flex-grow-1 border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-24 py-11 radius-8">
+                        No
+                    </button>
+                    <button type="button" (click)="confirmReturn()"
+                        class="flex-grow-1 btn btn-primary-600 border border-primary-600 text-md px-16 py-12 radius-8">
+                        Yes, Return
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

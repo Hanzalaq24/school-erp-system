@@ -1,0 +1,11 @@
+.edit-sidebar {
+    transition: transform 0.3s ease;
+}
+
+.edit-sidebar.active {
+    transform: translateX(0) !important;
+}
+
+.my-sidebar.active {
+    transform: translateX(0) !important;
+}

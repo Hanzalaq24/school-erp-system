@@ -1,0 +1,139 @@
+<!-- meta tags and other links -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edudash - School, College & LMS Admin Dashboard Angular Template</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <!-- All library css  -->
+  <link rel="stylesheet" href="assets/css/remixicon.css">
+  <link rel="stylesheet" href="assets/css/plugins.css">
+  <link rel="stylesheet" href="assets/css/prism.css">
+  <!-- main css -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div>
+      <a href="index.html" class="sidebar-logo">
+        <img src="assets/images/logo.png" alt="site logo" class="light-logo">
+        <img src="assets/images/logo-light.png" alt="site logo" class="dark-logo">
+        <img src="assets/images/logo-icon.png" alt="site logo" class="logo-icon">
+      </a>
+    </div>
+    <div class="sidebar-menu-area">
+      <ul class="sidebar-menu" id="sidebar-menu">
+        <li class="sidebar-menu-group-title">Getting Started</li>
+        <li>
+          <a href="index.html">
+            <iconify-icon icon="solar:document-add-outline" class="menu-icon"></iconify-icon>
+            <span>Introduction</span>
+          </a>
+        </li>
+        <li>
+          <a href="started.html">
+            <iconify-icon icon="hugeicons:start-up-02" class="menu-icon"></iconify-icon>
+            <span>Getting Started</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-group-title">Template Structure</li>
+        <li>
+          <a href="html.html">
+            <iconify-icon icon="icomoon-free:html-five2" class="menu-icon"></iconify-icon>
+            <span>Component Structure</span>
+          </a>
+        </li>
+        <li>
+          <a href="dark.html">
+            <iconify-icon icon="line-md:moon" class="menu-icon"></iconify-icon>
+            <span>Dark Layout</span>
+          </a>
+        </li>
+        <li>
+          <a href="rtl.html">
+            <iconify-icon icon="mdi:rtl" class="menu-icon"></iconify-icon>
+            <span>RTL Layout</span>
+          </a>
+        </li>
+
+        <li class="sidebar-menu-group-title">Folder Structure</li>
+        <li>
+          <a href="css.html">
+            <iconify-icon icon="bi:filetype-css" class="menu-icon"></iconify-icon>
+            <span>Styles</span>
+          </a>
+        </li>
+        <li>
+          <a href="scss.html">
+            <iconify-icon icon="bi:filetype-scss" class="menu-icon"></iconify-icon>
+            <span>Global Styles</span>
+          </a>
+        </li>
+        <li>
+          <a href="js.html">
+            <iconify-icon icon="fluent:document-javascript-24-regular" class="menu-icon"></iconify-icon>
+            <span>TypeScript</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="navbar-header">
+      <div class="row align-items-center justify-content-between">
+        <div class="col-auto">
+          <h6 class="text-xl mb-0">Documentation</h6>
+        </div>
+        <div class="col-auto">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" data-theme-toggle
+              class="w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-main-body">
+      <h6 class="mb-12">Getting Started</h6>
+
+      <p class="mt-12">Follow the steps below to setup the project locally:</p>
+
+      <h6 class="text-md mt-24">1. Install Node.js</h6>
+      <p>Ensure you have <a href="https://nodejs.org/" target="_blank">Node.js</a> installed on your machine. Angular 19
+        requires Node.js v18.19.1 or higher.</p>
+
+      <h6 class="text-md mt-24">2. Install Dependencies</h6>
+      <p>Navigate to the project root directory and run the following command to install all necessary packages:</p>
+      <div class="code-area mb-24">
+        <pre><code class="language-bash">npm install</code></pre>
+      </div>
+
+      <h6 class="text-md mt-24">3. Run the Project</h6>
+      <p>Start the development server with the following command:</p>
+      <div class="code-area mb-24">
+        <pre><code class="language-bash">npm start</code></pre>
+      </div>
+      <p>The application will be available at <span class="text-danger-main">http://localhost:4200/</span></p>
+
+      <h6 class="text-md mt-24">4. Production Build</h6>
+      <p>To create a production-ready build, run:</p>
+      <div class="code-area mb-24">
+        <pre><code class="language-bash">npm run build</code></pre>
+      </div>
+      <p>The build artifacts will be stored in the <span class="text-danger-main">dist/</span> directory.</p>
+    </div>
+  </main>
+
+
+  <!-- All library -->
+  <script src="assets/js/plugins.js"></script>
+  <script src="assets/js/prism.js"></script>
+  <!-- main js -->
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+/* Sidebar Animations */
+.my-sidebar.active {
+    transform: translateX(0) !important;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 98;
+    display: none;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* Modal Animations */
+.modal.show {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Request Details Styling */
+.w-110-px {
+    width: 110px;
+}

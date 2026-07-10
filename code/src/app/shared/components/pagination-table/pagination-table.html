@@ -1,0 +1,55 @@
+<div class="dt-container">
+    <div
+        class="d-flex align-items-center justify-content-between flex-wrap gap-16 px-20 py-12 border-bottom border-neutral-200">
+
+        <!-- Left Side: Search, Export, Filter (Projected Content) -->
+        <div class="d-flex flex-wrap align-items-center gap-16">
+            <ng-content select="[table-controls]"></ng-content>
+        </div>
+
+        <!-- Right Side: Rows Per Page -->
+        <div class="d-flex align-items-center gap-8 text-secondary-light">
+            <span>Rows per page:</span>
+            <div class="dt-length">
+                <select class="dt-input form-control form-select" [(ngModel)]="rowsPerPage" (change)="onRowsChange()">
+                    <option [value]="5">5</option>
+                    <option [value]="10">10</option>
+                    <option [value]="25">25</option>
+                    <option [value]="50">50</option>
+                    <option [value]="100">100</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Content (Projected) -->
+    <div class="p-0 overflow-x-auto">
+        <ng-content select="table"></ng-content>
+    </div>
+
+    <!-- Pagination Footer -->
+    <div
+        class="d-flex align-items-center justify-content-between flex-wrap gap-16 px-20 py-12 border-top border-neutral-200">
+        <span class="text-sm text-secondary-light">
+            Showing {{ data.length > 0 ? (currentPage - 1) * Math.abs(rowsPerPage) + 1 : 0 }} to
+            {{ Math.min(currentPage * rowsPerPage, data.length) }} of
+            {{ data.length }} entries
+        </span>
+        <div class="dt-paging">
+            <button class="dt-paging-button previous" [class.disabled]="currentPage === 1"
+                (click)="onPageChange(currentPage - 1)">
+                <iconify-icon icon="tabler:chevron-left"></iconify-icon>
+            </button>
+            <span>
+                <button *ngFor="let page of paginationRange" class="dt-paging-button"
+                    [class.current]="currentPage === page" (click)="onPageChange(page)">
+                    {{ page }}
+                </button>
+            </span>
+            <button class="dt-paging-button next" [class.disabled]="currentPage === totalPages || totalPages === 0"
+                (click)="onPageChange(currentPage + 1)">
+                <iconify-icon icon="tabler:chevron-right"></iconify-icon>
+            </button>
+        </div>
+    </div>
+</div>

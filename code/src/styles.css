@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "tailwindcss";
+
+iconify-icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+  font-size: 20px; /* icon size */
+  vertical-align: middle;
+}
+
+.apx-chart,
+.apexcharts-canvas,
+.apexcharts-svg {
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.card {
+  overflow: hidden !important;
+}

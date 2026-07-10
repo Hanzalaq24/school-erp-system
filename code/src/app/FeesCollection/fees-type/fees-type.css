@@ -1,0 +1,10 @@
+/* Edit Sidebar Styles */
+.edit-sidebar {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 999;
+}
+
+.edit-sidebar.active {
+    transform: translateX(0) !important;
+}

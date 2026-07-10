@@ -1,0 +1,112 @@
+<div class="navbar-header shadow-1">
+  <div class="row align-items-center justify-content-between">
+
+    <!-- LEFT -->
+    <div class="col-auto">
+      <div class="d-flex flex-wrap align-items-center gap-4">
+
+        <button type="button" class="sidebar-mobile-toggle" (click)="toggleSidebar()">
+          <iconify-icon icon="heroicons:bars-3-solid" class="icon"></iconify-icon>
+        </button>
+
+        <form class="navbar-search">
+          <input type="text" class="bg-transparent" placeholder="Search" [(ngModel)]="searchText"
+            [ngModelOptions]="{ standalone: true }">
+          <iconify-icon icon="ion:search-outline" class="icon"></iconify-icon>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-auto">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+
+        <!-- THEME -->
+        <button type="button" (click)="toggleTheme()"
+          class="w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"
+          aria-label="Toggle Theme">
+
+          <i [class]="theme === 'light' ? 'ri-sun-line' : 'ri-moon-line'"></i>
+        </button>
+
+        <!-- 🌍 LANGUAGE -->
+        <div class="dropdown d-inline-block">
+          <button
+            class="has-indicator w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"
+            type="button" data-bs-toggle="dropdown">
+            <img [src]="selectedLanguage?.flag" class="w-24 h-24 rounded-circle">
+          </button>
+
+          <div class="dropdown-menu to-top dropdown-menu-sm">
+            <div class="py-12 px-16 bg-primary-50 mb-16">
+              <p class="mb-0 font-bold text-2xl">Choose Your Language</p>
+            </div>
+
+            <div class="max-h-400-px overflow-y-auto scroll-sm pe-8">
+              <div *ngFor="let lang of languages"
+                class="form-check style-check d-flex align-items-center justify-content-between mb-16">
+
+                <label class="d-flex align-items-center gap-3">
+                  <img [src]="lang.flag" class="w-36-px h-36-px rounded-circle">
+                  <span class="fw-semibold">{{ lang.name }}</span>
+                </label>
+
+                <input type="radio" name="lang" (change)="changeLanguage(lang)"
+                  [checked]="lang.id === selectedLanguage?.id">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🔔 NOTIFICATIONS -->
+        <div class="dropdown">
+          <button
+            class="w-40-px h-40-px bg-neutral-200 rounded-circle position-relative d-flex justify-content-center align-items-center position-relative"
+            data-bs-toggle="dropdown">
+            <iconify-icon icon="iconoir:bell" class="text-xl"></iconify-icon>
+            <span class="w-8-px h-8-px bg-danger-600 position-absolute end-0 top-0 rounded-circle"></span>
+          </button>
+
+          <div class="dropdown-menu to-top dropdown-menu-lg p-0">
+
+            <div class="m-16 px-16 py-12 bg-primary-50 d-flex justify-content-between">
+              <h6 class="mb-0">Notifications</h6>
+              <span class="rounded-circle bg-base px-3">
+                {{ notifications.length }}
+              </span>
+            </div>
+
+            <div class="max-h-400-px overflow-y-auto scroll-sm pe-4">
+              <a *ngFor="let n of notifications" class="px-24 py-12 d-flex justify-content-between gap-3">
+
+                <div class="d-flex gap-3">
+                  <span class="w-44-px h-44-px rounded-circle d-flex justify-content-center align-items-center">
+
+                    <iconify-icon *ngIf="n.type === 'icon'" [icon]="n.icon"></iconify-icon>
+                    <img *ngIf="n.type === 'image'" [src]="n.image" class="rounded-circle w-44-px h-44-px">
+                    <span *ngIf="n.type === 'text'">{{ n.text }}</span>
+
+                  </span>
+
+                  <div>
+                    <h6 class="mb-1">{{ n.title }}</h6>
+                    <p class="mb-0 text-sm">{{ n.message }}</p>
+                  </div>
+                </div>
+
+                <span class="text-sm">{{ n.time }}</span>
+              </a>
+            </div>
+
+            <div class="text-center py-12">
+              <a class="fw-semibold text-primary-600">See All Notification</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

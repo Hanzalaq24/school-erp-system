@@ -1,0 +1,100 @@
+/* ===== Calendar Header Pill ===== */
+.calendar-header-pill {
+  background: #e9f7f4;
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Arrow buttons */
+.calendar-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Week header grid */
+.calendar-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* Days grid */
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Day cell */
+.day-item {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.day-item:hover {
+  background: #e6f7f4;
+}
+
+/* Selected day */
+.active-day {
+  background: #20b2aa;
+  color: #fff !important;
+}
+
+/* Today */
+.today-day {
+  border: 1px solid #20b2aa;
+}
+
+/* Empty cells */
+.opacity-0 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dropdown-menu {
+  display: none;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-right .dropdown-menu {
+  right: 0;
+  left: auto;
+  top: 40px;
+  position: absolute;
+  min-width: 160px;
+  border-radius: 12px;
+  z-index: 9999;
+}
+
+.radial-progress {
+  transform: rotate(-90deg);
+}
+
+.radial-progress circle {
+  fill: transparent;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s;
+}

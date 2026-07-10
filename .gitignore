@@ -1,0 +1,41 @@
+# Compiled output
+code/dist
+code/tmp
+code/out-tsc
+code/bazel-out
+
+# Node
+code/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+code/.angular/cache
+.sass-cache/
+code/connect.lock
+code/coverage
+code/libpeerconnection.log
+testem.log
+code/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+select.form-control,
+select.form-select {
+  color: #000 !important;
+}
+
+select.form-control option,
+select.form-select option {
+  color: #000 !important;
+  background: #fff !important;
+}

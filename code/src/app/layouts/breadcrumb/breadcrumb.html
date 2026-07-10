@@ -1,0 +1,39 @@
+<div class="breadcrumb d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
+  <div>
+    <h1 class="fw-semibold mb-4 h6 text-primary-light">
+      {{ mainPageTitle }}
+    </h1>
+
+    <div>
+      <a routerLink="/" class="text-secondary-light hover-text-primary hover-underline">
+        Dashboard
+      </a>
+
+      <ng-container *ngIf="middleText">
+        <a [routerLink]="middleLink" class="text-secondary-light hover-text-primary hover-underline">
+          / {{ middleText }}
+        </a>
+      </ng-container>
+
+      <span class="text-secondary-light">
+        / {{ currentPage }}
+      </span>
+    </div>
+  </div>
+
+  <a *ngIf="btnText && btnLink" [routerLink]="btnLink"
+    class="btn btn-primary-600 d-flex align-items-center gap-6 {{ btnClasses }}">
+    <span class="d-flex text-md">
+      <i [class]="btnIconClass"></i>
+    </span>
+    {{ btnText }}
+  </a>
+
+  <button *ngIf="btnText && !btnLink" (click)="onBtnClick()" type="button"
+    class="btn btn-primary-600 d-flex align-items-center gap-6 {{ btnClasses }}">
+    <span class="d-flex text-md">
+      <i [class]="btnIconClass"></i>
+    </span>
+    {{ btnText }}
+  </button>
+</div>

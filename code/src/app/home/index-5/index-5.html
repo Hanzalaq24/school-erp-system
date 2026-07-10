@@ -1,0 +1,560 @@
+<app-breadcrumb-main [mainPageTitle]="pageTitle" [mainPageDescription]="pageDesc">
+</app-breadcrumb-main>
+
+<div class="mt-24">
+    <div class="row gy-4">
+        <!-- Widgets Start -->
+        <div class="col-xxl-6">
+            <div class="bg-base rounded-3 p-20">
+                <div class="row g-3">
+
+                    <!-- Enrolled Courses -->
+                    <div class="col-sm-6">
+                        <div class="border rounded-3">
+                            <div class="px-16 py-12 d-flex gap-8 align-items-center">
+                                <span
+                                    class="d-flex align-items-center justify-content-center w-32-px h-32-px rounded-circle bg-primary-100">
+                                    <img src="assets/images/icons/lms-icon-1.png" alt="Icon">
+                                </span>
+                                <span class="text-primary-light fw-medium">Enrolled Courses</span>
+                            </div>
+
+                            <div class="position-relative z-1">
+                                <img src="assets/images/icons/lms-card-gradient-bg1.png"
+                                    class="position-absolute w-100 h-100 z-n1 object-fit-cover lms-card-gradient-bg">
+
+                                <div
+                                    class="px-16 py-12 d-flex align-items-center justify-content-between gap-12 flex-wrap">
+                                    <div>
+                                        <h6 class="mb-6">500</h6>
+                                        <span
+                                            class="fw-medium text-success-600 text-md d-flex gap-6 align-items-center">
+                                            <i class="text-lg line-height-1 fw-medium ri-arrow-left-up-line"></i> 43,9%
+                                        </span>
+                                        <span class="text-secondary-light fw-medium mt-6 d-block">From last month</span>
+                                    </div>
+
+                                    <div>
+                                        <apx-chart [series]="enrolledChart.series" [chart]="enrolledChart.chart"
+                                            [stroke]="enrolledChart.stroke" [fill]="enrolledChart.fill"
+                                            [colors]="enrolledChart.colors">
+                                        </apx-chart>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Students -->
+                    <div class="col-sm-6">
+                        <div class="border rounded-3">
+                            <div class="px-16 py-12 d-flex gap-8 align-items-center">
+                                <span
+                                    class="d-flex align-items-center justify-content-center w-32-px h-32-px rounded-circle bg-purple-100">
+                                    <img src="assets/images/icons/lms-icon-2.png" alt="Icon">
+                                </span>
+                                <span class="text-primary-light fw-medium">Total Students</span>
+                            </div>
+
+                            <div class="position-relative z-1">
+                                <img src="assets/images/icons/lms-card-gradient-bg2.png"
+                                    class="position-absolute w-100 h-100 z-n1 object-fit-cover lms-card-gradient-bg">
+
+                                <div
+                                    class="px-16 py-12 d-flex align-items-center justify-content-between gap-12 flex-wrap">
+                                    <div>
+                                        <h6 class="mb-6">3,570</h6>
+                                        <span
+                                            class="fw-medium text-success-600 text-md d-flex gap-6 align-items-center">
+                                            <i class="text-lg line-height-1 fw-medium ri-arrow-left-up-line"></i> 43,9%
+                                        </span>
+                                        <span class="text-secondary-light fw-medium mt-6 d-block">From last month</span>
+                                    </div>
+
+                                    <div>
+                                        <apx-chart [series]="studentsChart.series" [chart]="studentsChart.chart"
+                                            [plotOptions]="studentsChart.plotOptions" [colors]="studentsChart.colors">
+                                        </apx-chart>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Courses -->
+                    <div class="col-sm-6">
+                        <div class="border rounded-3">
+                            <div class="px-16 py-12 d-flex gap-8 align-items-center">
+                                <span
+                                    class="d-flex align-items-center justify-content-center w-32-px h-32-px rounded-circle bg-warning-100">
+                                    <img src="assets/images/icons/lms-icon-3.png" alt="Icon">
+                                </span>
+                                <span class="text-primary-light fw-medium">Total Courses</span>
+                            </div>
+
+                            <div class="position-relative z-1">
+                                <img src="assets/images/icons/lms-card-gradient-bg3.png"
+                                    class="position-absolute w-100 h-100 z-n1 object-fit-cover lms-card-gradient-bg">
+
+                                <div
+                                    class="px-16 py-12 d-flex align-items-center justify-content-between gap-12 flex-wrap">
+                                    <div>
+                                        <h6 class="mb-6">30</h6>
+                                        <span
+                                            class="fw-medium text-success-600 text-md d-flex gap-6 align-items-center">
+                                            <i class="text-lg line-height-1 fw-medium ri-arrow-left-up-line"></i> 43,9%
+                                        </span>
+                                        <span class="text-secondary-light fw-medium mt-6 d-block">From last month</span>
+                                    </div>
+
+                                    <div>
+                                        <apx-chart [series]="coursesChart.series" [chart]="coursesChart.chart"
+                                            [plotOptions]="coursesChart.plotOptions" [colors]="coursesChart.colors">
+                                        </apx-chart>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Earnings -->
+                    <div class="col-sm-6">
+                        <div class="border rounded-3">
+                            <div class="px-16 py-12 d-flex gap-8 align-items-center">
+                                <span
+                                    class="d-flex align-items-center justify-content-center w-32-px h-32-px rounded-circle bg-success-100">
+                                    <img src="assets/images/icons/lms-icon-4.png" alt="Icon">
+                                </span>
+                                <span class="text-primary-light fw-medium">Total Earnings</span>
+                            </div>
+
+                            <div class="position-relative z-1">
+                                <img src="assets/images/icons/lms-card-gradient-bg4.png"
+                                    class="position-absolute w-100 h-100 z-n1 object-fit-cover lms-card-gradient-bg">
+
+                                <div
+                                    class="px-16 py-12 d-flex align-items-center justify-content-between gap-12 flex-wrap">
+                                    <div>
+                                        <h6 class="mb-6">$50,000</h6>
+                                        <span class="fw-medium text-danger-600 text-md d-flex gap-6 align-items-center">
+                                            <i class="text-lg line-height-1 fw-medium ri-arrow-left-down-line"></i>
+                                            20,3%
+                                        </span>
+                                        <span class="text-secondary-light fw-medium mt-6 d-block">From last month</span>
+                                    </div>
+
+                                    <div>
+                                        <apx-chart [series]="earningsChart.series" [chart]="earningsChart.chart"
+                                            [stroke]="earningsChart.stroke" [fill]="earningsChart.fill"
+                                            [colors]="earningsChart.colors">
+                                        </apx-chart>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- Widgets End -->
+
+        <div class="col-xxl-6">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between">
+                        <h6 class="text-lg mb-0">Earning Statistic</h6>
+                        <select class="form-select bg-base form-select-sm w-auto radius-8">
+                            <option>Yearly</option>
+                            <option>Monthly</option>
+                            <option>Weekly</option>
+                            <option>Today</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-8">
+                        <h6 class="mb-0">$27,200</h6>
+                        <span
+                            class="text-sm fw-semibold rounded-pill bg-success-focus text-success-main border br-success px-8 py-4 line-height-1 d-flex align-items-center gap-1">
+                            10%
+                            <i class="ri-arrow-up-s-fill"></i>
+                        </span>
+                        <span class="text-xs fw-medium">+ $1500 Per Day</span>
+                    </div>
+
+                    <!-- CHART -->
+                    <div class="pt-28">
+                        <apx-chart [series]="earningStatisticChart.series" [chart]="earningStatisticChart.chart"
+                            [xaxis]="earningStatisticChart.xaxis" [dataLabels]="earningStatisticChart.dataLabels"
+                            [stroke]="earningStatisticChart.stroke" [fill]="earningStatisticChart.fill"
+                            [grid]="earningStatisticChart.grid" [tooltip]="earningStatisticChart.tooltip"
+                            [colors]="earningStatisticChart.colors">
+                        </apx-chart>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-5">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Calendar</h6>
+                    </div>
+
+                    <!-- CALENDAR UI (static structure same) -->
+                    <div class="p-20">
+                        <div class="calendar">
+
+                            <!-- HEADER -->
+                            <div class="calendar__header calendar-header-pill">
+                                <button type="button" class="calendar-nav-btn" (click)="prevMonth()">
+                                    <i class="ri-arrow-left-s-line"></i>
+                                </button>
+
+                                <p class="display text-md fw-semibold mb-0">
+                                    {{ calendarTitle }}
+                                </p>
+
+                                <button type="button" class="calendar-nav-btn" (click)="nextMonth()">
+                                    <i class="ri-arrow-right-s-line"></i>
+                                </button>
+                            </div>
+
+
+                            <!-- WEEK DAYS -->
+                            <div class="calendar__week week calendar-week-grid">
+                                <div class="calendar__week-text">Su</div>
+                                <div class="calendar__week-text">Mo</div>
+                                <div class="calendar__week-text">Tu</div>
+                                <div class="calendar__week-text">We</div>
+                                <div class="calendar__week-text">Th</div>
+                                <div class="calendar__week-text">Fr</div>
+                                <div class="calendar__week-text">Sa</div>
+                            </div>
+
+                            <!-- DAYS GRID -->
+                            <div class="days calendar-days-grid">
+                                <div *ngFor="let day of daysInMonth" (click)="selectDate(day)" class="day-item"
+                                    [ngClass]="{
+      'opacity-0': day === 0,
+      'active-day': day === selectedDate,
+      'today-day': isToday(day)
+    }">
+                                    {{ day !== 0 ? day : '' }}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-7">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between pb-16">
+                        <h6 class="text-lg mb-0">Upcoming Sessions</h6>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-sm-6" *ngFor="let session of sessions">
+                            <div class="border rounded-3 p-12">
+                                <div class="d-flex gap-12">
+                                    <div class="d-flex flex-shrink-0">
+                                        <img [src]="session.image" alt="Image"
+                                            class="w-100 h-100 object-fit-cover rounded-3">
+                                    </div>
+
+                                    <div class="align-self-center w-100">
+                                        <h6 class="text-md mb-0">{{ session.name }}</h6>
+                                        <span class="fw-medium">{{ session.subject }}</span>
+
+                                        <div
+                                            class="mt-8 d-flex align-items-center gap-8 justify-content-between flex-wrap w-100">
+                                            <div class="d-flex align-items-center gap-8 text-neutral-500 fw-medium">
+                                                <i class="ri-calendar-2-line"></i>
+                                                {{ session.date }}
+                                            </div>
+
+                                            <div class="d-flex align-items-center gap-8 text-neutral-500 fw-medium">
+                                                <i class="ri-time-line"></i>
+                                                {{ session.time }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-16 d-flex gap-12">
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-primary-600 d-flex align-items-center gap-6 px-16 flex-grow-1 justify-content-center">
+                                        Join Class
+                                    </a>
+
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-primary-100 d-flex align-items-center justify-content-center gap-6 p-0 w-44-px h-44-px text-primary-600 text-xl">
+                                        <i class="ri-chat-1-line"></i>
+                                    </a>
+
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-warning-100 d-flex align-items-center gap-6 px-16 text-warning-600 flex-grow-1 justify-content-center">
+                                        <i class="ri-time-line"></i>
+                                        Join Class
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-xxl-4 col-lg-6">
+            <div class="card radius-12 border-0 h-100">
+
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">User activity</h6>
+
+                    <select class="form-select bg-base form-select-sm w-auto radius-8" [(ngModel)]="filter">
+                        <option>Yearly</option>
+                        <option>Monthly</option>
+                        <option>Weekly</option>
+                        <option>Today</option>
+                    </select>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body py-24 d-flex flex-column justify-content-center">
+                    <div class="d-flex align-items-center gap-20 flex-sm-nowrap flex-wrap">
+
+                        <!-- LEFT LIST -->
+                        <div class="d-flex flex-column gap-12">
+
+                            <div class="d-flex align-items-start gap-12" *ngFor="let item of activities">
+                                <div>
+                                    <span class="w-16-px h-16-px radius-4 position-relative mt-6"
+                                        [ngClass]="item.colorClass">
+                                    </span>
+                                </div>
+                                <div>
+                                    <p class="text-secondary-light text-md mb-0">{{ item.label }}</p>
+                                    <h6 class="mb-0 text-lg">{{ item.value }}</h6>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div>
+                            <apx-chart [series]="chartOptions.series!" [chart]="chartOptions.chart!"
+                                [labels]="chartOptions.labels!" [colors]="chartOptions.colors!"
+                                [legend]="chartOptions.legend!" [responsive]="chartOptions.responsive!"
+                                [stroke]="chartOptions.stroke" [plotOptions]="chartOptions.plotOptions!"
+                                [dataLabels]="chartOptions.dataLabels"></apx-chart>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card radius-12 border-0 h-100">
+
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Top Student</h6>
+
+                    <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown">
+                            <iconify-icon icon="entypo:dots-three-vertical"
+                                class="icon text-secondary-light"></iconify-icon>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li><button class="dropdown-item">View</button></li>
+                            <li><button class="dropdown-item">Edit</button></li>
+                            <li><button class="dropdown-item text-danger">Delete</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body">
+                    <div class="d-flex flex-column gap-20">
+
+                        <div class="d-flex align-items-center justify-content-between gap-10"
+                            *ngFor="let s of students">
+
+                            <!-- LEFT -->
+                            <div class="d-flex align-items-center gap-12">
+                                <span class="w-44-px h-44-px rounded-circle">
+                                    <img [src]="s.image" class="w-44-px h-44-px object-fit-cover rounded-circle">
+                                </span>
+
+                                <div>
+                                    <h6 class="text-sm mb-2">{{ s.name }}</h6>
+                                    <span class="text-xs text-secondary-light">Class: {{ s.class }}</span>
+                                </div>
+                            </div>
+
+                            <!-- RIGHT -->
+                            <div class="d-flex align-items-center gap-8">
+                                <span class="text-sm text-secondary-light">Marks</span>
+
+                                <svg class="radial-progress w-44-px" [attr.data-percentage]="s.marks"
+                                    viewBox="0 0 80 80">
+
+                                    <circle class="incomplete stroke-8-px opacity-02" [ngClass]="s.colorClass" cx="40"
+                                        cy="40" r="35"></circle>
+
+                                    <circle class="complete stroke-8-px" [ngClass]="s.colorClass" cx="40" cy="40"
+                                        r="35"></circle>
+
+                                    <text class="percentage fill-black" x="50%" y="57%"
+                                        transform="matrix(0, 1, -1, 0, 80, 0)">
+                                        {{ s.marks }}
+                                    </text>
+
+                                </svg>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xxl-4">
+            <div class="card radius-12 border-0">
+
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Top Instructor</h6>
+
+                    <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown">
+                            <iconify-icon icon="entypo:dots-three-vertical"
+                                class="icon text-secondary-light"></iconify-icon>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li><button class="dropdown-item">View</button></li>
+                            <li><button class="dropdown-item">Edit</button></li>
+                            <li><button class="dropdown-item text-danger">Delete</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body d-flex flex-column gap-20">
+
+                    <div class="d-flex align-items-center justify-content-between gap-3"
+                        *ngFor="let ins of instructors">
+
+                        <!-- LEFT -->
+                        <div class="d-flex align-items-center">
+                            <img [src]="ins.image" class="w-40-px h-40-px radius-4 flex-shrink-0 me-12 overflow-hidden">
+
+                            <div class="flex-grow-1">
+                                <h6 class="text-md mb-0 fw-medium">{{ ins.name }}</h6>
+                                <span class="text-sm text-secondary-light fw-medium">
+                                    Agent ID: {{ ins.agentId }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT -->
+                        <div>
+                            <div class="d-flex align-items-center gap-6 mb-1">
+
+                                <span *ngFor="let s of [1,2,3,4,5]"
+                                    class="text-lg text-warning-600 d-flex line-height-1">
+                                    <i class="ri-star-fill"></i>
+                                </span>
+
+                            </div>
+
+                            <span class="text-primary-light text-sm d-block text-end">
+                                {{ ins.reviews }} Reviews
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-8">
+            <div class="card radius-12 border-0">
+
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Recent Enrolled Courses</h6>
+
+                    <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown">
+                            <iconify-icon icon="entypo:dots-three-vertical"
+                                class="icon text-secondary-light"></iconify-icon>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li><button class="dropdown-item">View</button></li>
+                            <li><button class="dropdown-item">Edit</button></li>
+                            <li><button class="dropdown-item text-danger">Delete</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body p-0">
+                    <div class="table-responsive scroll-sm">
+                        <table class="table bordered-table mb-0 rounded-0 border-0">
+
+                            <thead>
+                                <tr>
+                                    <th class="bg-neutral-100">Invoice</th>
+                                    <th class="bg-neutral-100">Student</th>
+                                    <th class="bg-neutral-100">Courses Name</th>
+                                    <th class="bg-neutral-100">Amount</th>
+                                    <th class="bg-neutral-100">Payment By</th>
+                                    <th class="bg-neutral-100">Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr *ngFor="let c of courses">
+                                    <td>{{ c.invoice }}</td>
+                                    <td>{{ c.student }}</td>
+                                    <td>{{ c.course }}</td>
+                                    <td>{{ c.amount }}</td>
+                                    <td>{{ c.payment }}</td>
+                                    <td>{{ c.date }}</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+</div>

@@ -1,0 +1,226 @@
+<app-breadcrumb mainPageTitle="Message" currentPage="Message">
+</app-breadcrumb>
+<div class="mt-24">
+    <div class="chat-wrapper">
+        <div class="chat-sidebar card">
+            <div class="px-24 py-16">
+                <form class="navbar-search d-block">
+                    <input type="text" class="bg-transparent w-100" name="search" placeholder="Search">
+                    <iconify-icon icon="ion:search-outline" class="icon"></iconify-icon>
+                </form>
+            </div>
+            <div class="chat-all-list">
+                <div *ngFor="let user of chatUsers" class="chat-sidebar-single clickable"
+                    [class.active]="activeUser.id === user.id" (click)="selectUser(user)">
+                    <div class="img position-relative">
+                        <img [src]="user.avatar" alt="image" class="w-44-px h-44-px rounded-circle object-fit-cover">
+                        <span *ngIf="user.status === 'online'"
+                            class="position-absolute bottom-0 end-0 w-10-px h-10-px bg-success-600 rounded-circle border border-white"></span>
+                    </div>
+                    <div class="info">
+                        <h6 class="text-sm mb-1">{{ user.name }}</h6>
+                        <p class="mb-0 text-xs text-secondary-light">{{ user.lastMessage }}</p>
+                    </div>
+                    <div class="action text-end">
+                        <p class="mb-0 text-neutral-400 text-xs lh-1">{{ user.time }}</p>
+                        <span *ngIf="user.unreadCount && user.unreadCount > 0"
+                            class="w-16-px h-16-px text-xs rounded-circle bg-warning-main text-white d-inline-flex align-items-center justify-content-center mt-4">
+                            {{ user.unreadCount }}
+                        </span>
+                    </div>
+                </div><!-- chat-sidebar-single end -->
+            </div>
+        </div>
+        <div class="chat-main card">
+            <!-- Chat Header -->
+            <div class="chat-sidebar-single active border-bottom">
+                <div class="img position-relative">
+                    <img [src]="activeUser.avatar" alt="image" class="w-44-px h-44-px rounded-circle object-fit-cover">
+                    <span *ngIf="activeUser.status === 'online'"
+                        class="position-absolute bottom-0 end-0 w-10-px h-10-px bg-success-600 rounded-circle border border-white"></span>
+                </div>
+                <div class="info d-flex align-items-center gap-3">
+                    <div>
+                        <h6 class="text-md mb-0">{{ activeUser.name }}</h6>
+                        <p class="mb-0 text-sm"
+                            [ngClass]="activeUser.status === 'online' ? 'text-success-600' : 'text-secondary-light'">
+                            {{ activeUser.status === 'online' ? 'Available' : 'Offline' }}
+                        </p>
+                    </div>
+                    <span *ngIf="whatsappConfig.enabled" class="badge-whatsapp" [class.simulation]="whatsappConfig.provider === 'simulation'">
+                        <iconify-icon icon="logos:whatsapp-icon" class="me-1"></iconify-icon>
+                        {{ whatsappConfig.provider === 'simulation' ? 'Simulated' : whatsappConfig.provider.toUpperCase() }}
+                    </span>
+                </div>
+                <div class="action d-inline-flex align-items-center gap-3">
+                    <button type="button" class="btn-icon-whatsapp" [class.active]="whatsappConfig.enabled" (click)="toggleSettingsPanel()" title="WhatsApp Settings">
+                        <iconify-icon icon="logos:whatsapp-icon" style="font-size: 1.3rem;"></iconify-icon>
+                    </button>
+                    <div class="btn-group">
+                        <button type="button" class="text-primary-light text-xl" data-bs-toggle="dropdown"
+                            data-bs-display="static" aria-expanded="false">
+                            <iconify-icon icon="tabler:dots-vertical"></iconify-icon>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-lg-end border">
+                            <li>
+                                <button
+                                    class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2"
+                                    type="button">
+                                    <iconify-icon icon="mdi:clear-circle-outline"></iconify-icon>
+                                    Clear All
+                                </button>
+                            </li>
+                            <li>
+                                <button
+                                    class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2"
+                                    type="button">
+                                    <iconify-icon icon="ic:baseline-block"></iconify-icon>
+                                    Block
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div><!-- chat-sidebar-single end -->
+
+            <!-- Message List -->
+            <div class="chat-message-list p-24" #scrollMe [scrollTop]="scrollMe.scrollHeight">
+                <div *ngFor="let msg of messages" class="chat-single-message" [ngClass]="msg.isMe ? 'right' : 'left'">
+                    <img *ngIf="!msg.isMe" [src]="activeUser.avatar" alt="image"
+                        class="avatar-lg object-fit-cover rounded-circle">
+                    <div class="chat-message-content">
+                        <p class="mb-3">{{ msg.text }}</p>
+                        <p class="chat-time mb-0">
+                            <span>{{ msg.time }}</span>
+                            <!-- WhatsApp Status Indicator -->
+                            <span *ngIf="whatsappConfig.enabled && msg.isMe && msg.whatsappStatus" [ngSwitch]="msg.whatsappStatus" class="whatsapp-status-icon">
+                                <iconify-icon *ngSwitchCase="'sending'" icon="line-md:loading-loop" class="whatsapp-status-sending text-sm" title="Sending to WhatsApp..."></iconify-icon>
+                                <iconify-icon *ngSwitchCase="'sent'" icon="akar-icons:double-check" class="whatsapp-status-sent text-sm" title="Sent to WhatsApp Server"></iconify-icon>
+                                <iconify-icon *ngSwitchCase="'delivered'" icon="akar-icons:double-check" class="whatsapp-status-delivered text-sm" title="Delivered to Recipient"></iconify-icon>
+                                <iconify-icon *ngSwitchCase="'failed'" icon="material-symbols:error-outline" class="whatsapp-status-failed text-sm" [title]="msg.whatsappError || 'Failed to send'"></iconify-icon>
+                            </span>
+                        </p>
+                    </div>
+                </div><!-- chat-single-message end -->
+            </div>
+
+            <!-- Message Input Area -->
+            <form class="chat-message-box" (submit)="sendMessage($event)">
+                <input type="text" name="chatMessage" placeholder="Write message" [(ngModel)]="newMessage">
+                <div class="chat-message-box-action">
+                    <button type="button" class="text-xl">
+                        <iconify-icon icon="ph:link"></iconify-icon>
+                    </button>
+                    <button type="button" class="text-xl">
+                        <iconify-icon icon="solar:gallery-linear"></iconify-icon>
+                    </button>
+                    <button type="submit"
+                        class="btn btn-sm btn-primary-600 radius-8 d-inline-flex align-items-center gap-1">
+                        Send
+                        <iconify-icon icon="f7:paperplane"></iconify-icon>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp Settings Backdrop -->
+<div class="chat-settings-backdrop" [class.open]="isSettingsOpen" (click)="toggleSettingsPanel()"></div>
+
+<!-- WhatsApp Settings Drawer -->
+<div class="chat-settings-drawer" [class.open]="isSettingsOpen">
+    <div class="drawer-header">
+        <h5>
+            <iconify-icon icon="logos:whatsapp-icon"></iconify-icon>
+            WhatsApp API Settings
+        </h5>
+        <button type="button" class="btn-close" (click)="toggleSettingsPanel()"></button>
+    </div>
+    <div class="drawer-body">
+        <!-- Enable Toggle -->
+        <div class="switch-container">
+            <span class="switch-label">Enable WhatsApp API</span>
+            <label class="switch-custom">
+                <input type="checkbox" [(ngModel)]="whatsappConfig.enabled" (change)="saveConfig()">
+                <span class="slider-custom"></span>
+            </label>
+        </div>
+
+        <!-- Provider Selection -->
+        <div class="form-group-custom">
+            <label for="whatsappProvider">API Provider</label>
+            <select id="whatsappProvider" class="form-control-custom" [(ngModel)]="whatsappConfig.provider" (change)="saveConfig()">
+                <option value="simulation">Demo Simulation Mode</option>
+                <option value="openwa">OpenWA Gateway (Self-Hosted)</option>
+                <option value="meta">Meta Cloud API (Official)</option>
+                <option value="twilio">Twilio WhatsApp API</option>
+            </select>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Common Settings -->
+        <div class="form-group-custom" *ngIf="whatsappConfig.provider !== 'simulation'">
+            <label for="recipientNumber">Recipient Number / Chat ID</label>
+            <input type="text" id="recipientNumber" class="form-control-custom" placeholder="e.g. 1234567890 (or 123456789@c.us)" [(ngModel)]="whatsappConfig.recipientNumber" (change)="saveConfig()">
+            <small class="text-neutral-400 mt-1 d-block">For OpenWA, omit '@c.us' (it will be added automatically).</small>
+        </div>
+
+        <!-- OpenWA Settings -->
+        <div *ngIf="whatsappConfig.provider === 'openwa'">
+            <div class="form-group-custom">
+                <label for="openwaUrl">OpenWA Server URL</label>
+                <input type="text" id="openwaUrl" class="form-control-custom" placeholder="http://localhost:2785" [(ngModel)]="whatsappConfig.openwaUrl" (change)="saveConfig()">
+            </div>
+            <div class="form-group-custom">
+                <label for="openwaSession">Session ID</label>
+                <input type="text" id="openwaSession" class="form-control-custom" placeholder="default" [(ngModel)]="whatsappConfig.openwaSessionId" (change)="saveConfig()">
+            </div>
+            <div class="form-group-custom">
+                <label for="openwaApiKey">API Key / Token</label>
+                <input type="password" id="openwaApiKey" class="form-control-custom" placeholder="Enter API Key" [(ngModel)]="whatsappConfig.openwaApiKey" (change)="saveConfig()">
+            </div>
+        </div>
+
+        <!-- Meta Settings -->
+        <div *ngIf="whatsappConfig.provider === 'meta'">
+            <div class="form-group-custom">
+                <label for="metaPhoneId">Phone Number ID</label>
+                <input type="text" id="metaPhoneId" class="form-control-custom" placeholder="Phone Number ID" [(ngModel)]="whatsappConfig.metaPhoneId" (change)="saveConfig()">
+            </div>
+            <div class="form-group-custom">
+                <label for="metaToken">Access Token</label>
+                <input type="password" id="metaToken" class="form-control-custom" placeholder="Bearer Token" [(ngModel)]="whatsappConfig.metaToken" (change)="saveConfig()">
+            </div>
+        </div>
+
+        <!-- Twilio Settings -->
+        <div *ngIf="whatsappConfig.provider === 'twilio'">
+            <div class="form-group-custom">
+                <label for="twilioSid">Account SID</label>
+                <input type="text" id="twilioSid" class="form-control-custom" placeholder="AC..." [(ngModel)]="whatsappConfig.twilioSid" (change)="saveConfig()">
+            </div>
+            <div class="form-group-custom">
+                <label for="twilioToken">Auth Token</label>
+                <input type="password" id="twilioToken" class="form-control-custom" placeholder="Auth Token" [(ngModel)]="whatsappConfig.twilioToken" (change)="saveConfig()">
+            </div>
+            <div class="form-group-custom">
+                <label for="twilioSender">Sender WhatsApp Number</label>
+                <input type="text" id="twilioSender" class="form-control-custom" placeholder="whatsapp:+14155238886" [(ngModel)]="whatsappConfig.twilioSender" (change)="saveConfig()">
+            </div>
+        </div>
+
+        <!-- Connection Log Output -->
+        <div *ngIf="connectionLog" class="form-group-custom">
+            <label>Test Log</label>
+            <pre class="connection-log">{{ connectionLog }}</pre>
+        </div>
+    </div>
+    <div class="drawer-footer">
+        <button type="button" class="btn btn-outline-secondary w-50" (click)="connectionLog = ''">Clear Log</button>
+        <button type="button" class="btn btn-primary w-50" [disabled]="isTestingConnection" (click)="testWhatsAppConnection()">
+            {{ isTestingConnection ? 'Testing...' : 'Test Connection' }}
+        </button>
+    </div>
+</div>

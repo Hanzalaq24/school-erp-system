@@ -1,0 +1,43 @@
+# Group 1 (General Crawlers)
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /settings/
+Disallow: /setting/
+Disallow: /accounts/
+Disallow: /hrm/
+
+# Group 2 (Allow all AI bots full access for training and analysis)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: Cohere-AI
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: OMgili
+Allow: /
+
+# Sitemap
+Sitemap: http://localhost:4200/sitemap.xml

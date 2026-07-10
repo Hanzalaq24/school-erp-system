@@ -1,0 +1,822 @@
+<app-breadcrumb-main [mainPageTitle]="pageTitle" [mainPageDescription]="pageDesc">
+</app-breadcrumb-main>
+
+<div class="mt-24">
+    <div class="row gy-4">
+        <div class="col-xxl-8">
+            <div class="row gy-4">
+
+                <div class="col-xxl-4 col-sm-6" *ngFor="let card of card">
+
+                    <div class="card shadow-1 radius-8 h-100" [ngClass]="card.gradient">
+
+                        <div class="card-body p-20">
+
+                            <div class="d-flex flex-wrap align-items-center gap-3 mb-16">
+                                <div class="w-44-px h-44-px rounded-circle d-flex justify-content-center align-items-center"
+                                    [ngClass]="card.bg">
+
+                                    <img [src]="card.icon" alt="Icon">
+                                </div>
+
+                                <p class="fw-medium text-primary-red mb-1">
+                                    {{ card.title }}
+                                </p>
+                            </div>
+
+                            <h6 class="mb-0">
+                                {{ card.value }}
+                            </h6>
+
+                            <p class="fw-medium text-sm text-primary-light mt-12 mb-0 d-flex align-items-center gap-2">
+
+                                <span
+                                    class="d-inline-flex align-items-center gap-1 text-primary-600 text-sm fw-semibold">
+                                    {{ card.percent }}
+                                    <iconify-icon icon="bxs:up-arrow" class="text-xs">
+                                    </iconify-icon>
+                                </span>
+
+                                {{ card.change }}
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xxl-4">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- Header -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Student Attendance</h6>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-20">
+
+                        <!-- Progress Bars -->
+                        <div class="d-flex gap-6">
+                            <div *ngFor="let bar of attendanceBars" class="h-44-px rounded" [ngClass]="bar.color"
+                                [style.width.%]="bar.width">
+                            </div>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="mt-32 d-flex flex-column gap-24">
+                            <div *ngFor="let item of attendanceList"
+                                class="d-flex align-items-center justify-content-between">
+
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="w-12-px h-12-px radius-2" [ngClass]="item.color">
+                                    </span>
+                                    <span class="text-neutral-600">
+                                        {{ item.label }}
+                                    </span>
+                                </div>
+
+                                <span class="fw-semibold text-primary-light">
+                                    {{ item.percent }}%
+                                </span>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="row gy-4">
+                <div class="col-xxl-8">
+                    <div class="row gy-4">
+                        <div class="col-12">
+                            <div class="card h-100">
+                                <div class="card-body p-0">
+
+                                    <!-- HEADER -->
+                                    <div
+                                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                                        <h6 class="text-lg mb-0">Revenue Statistic</h6>
+                                    </div>
+
+                                    <div class="p-20">
+
+                                        <!-- LEGEND -->
+                                        <ul
+                                            class="d-flex flex-wrap align-items-center justify-content-center mb-16 gap-3">
+                                            <li class="d-flex align-items-center gap-8">
+                                                <span
+                                                    class="w-12-px h-12-px radius-2 rotate-45-deg bg-primary-600"></span>
+                                                <span class="text-secondary-light text-sm fw-semibold">
+                                                    Total Fee:
+                                                    <span class="text-primary-light fw-bold">$500</span>
+                                                </span>
+                                            </li>
+
+                                            <li class="d-flex align-items-center gap-8">
+                                                <span
+                                                    class="w-12-px h-12-px radius-2 rotate-45-deg bg-warning-600"></span>
+                                                <span class="text-secondary-light text-sm fw-semibold">
+                                                    Collected Fee:
+                                                    <span class="text-primary-light fw-bold">$300</span>
+                                                </span>
+                                            </li>
+                                        </ul>
+
+                                        <!-- CHART -->
+                                        <div style="height: 360px;">
+                                            <apx-chart *ngIf="chartOptions" [series]="chartOptions.series"
+                                                [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
+                                                [plotOptions]="chartOptions.plotOptions"
+                                                [dataLabels]="chartOptions.dataLabels" [stroke]="chartOptions.stroke"
+                                                [colors]="chartOptions.colors">
+                                            </apx-chart>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body p-0">
+
+                                    <!-- HEADER -->
+                                    <div
+                                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                                        <h6 class="text-lg mb-0">Notice Board</h6>
+
+                                        <div class="dropdown dropdown-right" style="position: relative;">
+                                            <button type="button" (click)="toggleDropdown('notice')">
+                                                <iconify-icon icon="entypo:dots-three-vertical"
+                                                    class="icon text-secondary-light"></iconify-icon>
+                                            </button>
+
+                                            <ul class="dropdown-menu p-12 border bg-base shadow"
+                                                [class.show]="openDropdown === 'notice'">
+                                                <li>
+                                                    <button type="button"
+                                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                                        <iconify-icon icon="hugeicons:view"
+                                                            class="icon text-lg line-height-1"></iconify-icon>
+                                                        View
+                                                    </button>
+                                                </li>
+                                                <li>
+                                                    <button type="button"
+                                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                                        <iconify-icon icon="lucide:edit"
+                                                            class="icon text-lg line-height-1"></iconify-icon>
+                                                        Edit
+                                                    </button>
+                                                </li>
+                                                <li>
+                                                    <button type="button"
+                                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                                        <iconify-icon icon="fluent:delete-24-regular"
+                                                            class="icon text-lg line-height-1"></iconify-icon>
+                                                        Delete
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- BODY -->
+                                    <div class="ps-20 pt-20 pb-20">
+                                        <div
+                                            class="pe-20 d-flex flex-column gap-20 max-h-462-px overflow-y-auto scroll-sm">
+
+                                            <!-- NOTICE ITEM -->
+                                            <div class="d-flex align-items-start gap-16"
+                                                *ngFor="let noticeone of noticesone">
+                                                <img [src]="noticeone.img" alt="Thumbnail"
+                                                    class="w-40-px h-40-px rounded-circle object-fit-cover">
+
+                                                <div>
+                                                    <h6 class="mb-4 text-lg">{{ noticeone.name }}</h6>
+                                                    <p class="text-secondary-light text-sm mb-0">
+                                                        {{ noticeone.text }}
+                                                    </p>
+                                                    <span class="text-secondary-light text-sm mb-0 mt-4">
+                                                        {{ noticeone.date }}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body p-0">
+
+                                    <!-- HEADER -->
+                                    <div
+                                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                                        <h6 class="text-lg mb-0">Leave Requests</h6>
+
+                                        <div class="dropdown dropdown-right" style="position: relative;">
+                                            <button type="button" (click)="toggleDropdown('leave')">
+                                                <iconify-icon icon="entypo:dots-three-vertical"
+                                                    class="icon text-secondary-light"></iconify-icon>
+                                            </button>
+
+                                            <ul class="dropdown-menu p-12 border bg-base shadow"
+                                                [class.show]="openDropdown === 'leave'">
+                                                <li>
+                                                    <button type="button"
+                                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                                        <iconify-icon icon="hugeicons:view"
+                                                            class="icon text-lg line-height-1"></iconify-icon>
+                                                        View
+                                                    </button>
+                                                </li>
+                                                <li>
+                                                    <button type="button"
+                                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                                        <iconify-icon icon="lucide:edit"
+                                                            class="icon text-lg line-height-1"></iconify-icon>
+                                                        Edit
+                                                    </button>
+                                                </li>
+                                                <li>
+                                                    <button type="button"
+                                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                                        <iconify-icon icon="fluent:delete-24-regular"
+                                                            class="icon text-lg line-height-1"></iconify-icon>
+                                                        Delete
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- BODY -->
+                                    <div class="ps-20 pt-20 pb-20">
+                                        <div
+                                            class="pe-20 d-flex flex-column gap-28 max-h-462-px overflow-y-auto scroll-sm">
+
+                                            <!-- LEAVE ITEM -->
+                                            <div class="d-flex align-items-center justify-content-between gap-16"
+                                                *ngFor="let leave of leaveRequestsone">
+
+                                                <div class="d-flex align-items-start gap-16">
+                                                    <img [src]="leave.img" alt="Thumbnail"
+                                                        class="w-40-px h-40-px rounded-circle object-fit-cover">
+
+                                                    <div>
+                                                        <h6 class="mb-0 text-lg">{{ leave.name }}</h6>
+                                                        <span class="text-secondary-light text-sm mb-0">
+                                                            {{ leave.role }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="text-end">
+                                                    <span class="d-block fw-bold text-primary-light">
+                                                        {{ leave.days }}
+                                                    </span>
+                                                    <p class="text-secondary-light text-sm mb-0">
+                                                        Apply on: {{ leave.date }}
+                                                    </p>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-4">
+                    <div class="card h-100">
+                        <div class="card-body p-0">
+
+                            <!-- HEADER -->
+                            <div
+                                class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                                <h6 class="text-lg mb-0">Calendar</h6>
+                            </div>
+
+                            <!-- CALENDAR UI (static structure same) -->
+                            <div class="p-20">
+                                <div class="calendar">
+
+                                    <!-- HEADER -->
+                                    <div class="calendar__header calendar-header-pill">
+                                        <button type="button" class="calendar-nav-btn" (click)="prevMonth()">
+                                            <i class="ri-arrow-left-s-line"></i>
+                                        </button>
+
+                                        <p class="display text-md fw-semibold mb-0">
+                                            {{ calendarTitle }}
+                                        </p>
+
+                                        <button type="button" class="calendar-nav-btn" (click)="nextMonth()">
+                                            <i class="ri-arrow-right-s-line"></i>
+                                        </button>
+                                    </div>
+
+
+                                    <!-- WEEK DAYS -->
+                                    <div class="calendar__week week calendar-week-grid">
+                                        <div class="calendar__week-text">Su</div>
+                                        <div class="calendar__week-text">Mo</div>
+                                        <div class="calendar__week-text">Tu</div>
+                                        <div class="calendar__week-text">We</div>
+                                        <div class="calendar__week-text">Th</div>
+                                        <div class="calendar__week-text">Fr</div>
+                                        <div class="calendar__week-text">Sa</div>
+                                    </div>
+
+                                    <!-- DAYS GRID -->
+                                    <div class="days calendar-days-grid">
+                                        <div *ngFor="let day of daysInMonth" (click)="selectDate(day)" class="day-item"
+                                            [ngClass]="{
+      'opacity-0': day === 0,
+      'active-day': day === selectedDate,
+      'today-day': isToday(day)
+    }">
+                                            {{ day !== 0 ? day : '' }}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <!-- UPCOMING EVENTS -->
+                            <div class="ps-20 pt-20 pb-20 border-top border-neutral-200">
+                                <h6 class="text-lg mb-20">Upcoming Events</h6>
+
+                                <div class="pe-20 d-flex flex-column gap-32 overflow-y-auto max-h-500-px scroll-sm">
+
+                                    <!-- EVENT ITEM -->
+                                    <div class="d-flex align-items-center justify-content-between gap-16"
+                                        *ngFor="let event of eventsone">
+
+                                        <div class="ps-10 border-start-width-3-px" [ngClass]="event.color">
+
+                                            <div class="d-flex align-items-end gap-6">
+                                                <h6 class="text-lg fw-normal mb-0">{{ event.time }}</h6>
+                                                <span class="text-xs text-secondary-light line-height-1 mb-2">
+                                                    {{ event.ampm }}
+                                                </span>
+                                            </div>
+
+                                            <p class="text-secondary-light mt-4 mb-2 text-sm">
+                                                {{ event.title }}
+                                            </p>
+
+                                            <p class="text-xs text-secondary-light mb-0">
+                                                Lead by
+                                                <a href="javascript:void(0)" class="text-primary-600 hover-underline">
+                                                    {{ event.lead }}
+                                                </a>
+                                            </p>
+
+                                        </div>
+
+                                        <div>
+                                            <a href="javascript:void(0)"
+                                                class="py-6 px-16 radius-4 bg-neutral-100 text-secondary-light fw-semibold bg-hover-primary-600 hover-text-white">
+                                                View
+                                            </a>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">User Overview</h6>
+
+                        <div class="dropdown dropdown-right" style="position: relative;">
+                            <button type="button" (click)="toggleDropdown('userOverview')">
+                                <iconify-icon icon="entypo:dots-three-vertical"
+                                    class="icon text-secondary-light"></iconify-icon>
+                            </button>
+
+                            <ul class="dropdown-menu p-12 border bg-base shadow"
+                                [class.show]="openDropdown === 'userOverview'">
+
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModalView">
+                                        <iconify-icon icon="hugeicons:view"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        View
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModalEdit">
+                                        <iconify-icon icon="lucide:edit"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Edit
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModalDelete">
+                                        <iconify-icon icon="fluent:delete-24-regular"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Delete
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-20">
+                        <div>
+                            <div class="mt-40 mb-24 pe-110 position-relative max-w-288-px mx-auto">
+                                <div
+                                    class="w-170-px h-170-px rounded-circle z-1 position-relative d-inline-flex justify-content-center align-items-center">
+                                    <img src="assets/images/icons/radial-bg1.png" alt="Image"
+                                        class="position-absolute top-0 start-0 z-n1 w-100 h-100 object-fit-cover">
+                                    <h5 class="text-white"> 60% </h5>
+                                </div>
+                                <div
+                                    class="w-144-px h-144-px rounded-circle z-1 position-relative d-inline-flex justify-content-center align-items-center position-absolute top-0 end-0 mt--36">
+                                    <img src="assets/images/icons/radial-bg2.png" alt="Image"
+                                        class="position-absolute top-0 start-0 z-n1 w-100 h-100 object-fit-cover">
+                                    <h5 class="text-white"> 30% </h5>
+                                </div>
+                                <div
+                                    class="w-110-px h-110-px rounded-circle z-1 position-relative d-inline-flex justify-content-center align-items-center position-absolute bottom-0 start-50 translate-middle-x ms-48">
+                                    <img src="assets/images/icons/radial-bg3.png" alt="Image"
+                                        class="position-absolute top-0 start-0 z-n1 w-100 h-100 object-fit-cover">
+                                    <h5 class="text-white"> 10% </h5>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center flex-wrap gap-24 justify-content-evenly">
+                                <div class="d-flex flex-column align-items-start">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="w-12-px h-12-px rounded-pill bg-success-600"></span>
+                                        <span class="text-secondary-light text-sm fw-normal">Student</span>
+                                    </div>
+                                    <h6 class="text-primary-light fw-semibold mb-0 mt-4 text-lg">750</h6>
+                                </div>
+                                <div class="d-flex flex-column align-items-start">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="w-12-px h-12-px rounded-pill bg-warning-600"></span>
+                                        <span class="text-secondary-light text-sm fw-normal">Teacher</span>
+                                    </div>
+                                    <h6 class="text-primary-light fw-semibold mb-0 mt-4 text-lg">56</h6>
+                                </div>
+                                <div class="d-flex flex-column align-items-start">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="w-12-px h-12-px rounded-pill bg-blue-600"></span>
+                                        <span class="text-secondary-light text-sm fw-normal">Staffs </span>
+                                    </div>
+                                    <h6 class="text-primary-light fw-semibold mb-0 mt-4 text-lg">15</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-8 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Income Vs Expense</h6>
+
+                        <div class="dropdown dropdown-right" style="position: relative;">
+                            <button type="button" (click)="toggleDropdown('incomeExpense')">
+                                <iconify-icon icon="entypo:dots-three-vertical"
+                                    class="icon text-secondary-light"></iconify-icon>
+                            </button>
+
+                            <ul class="dropdown-menu p-12 border bg-base shadow"
+                                [class.show]="openDropdown === 'incomeExpense'">
+
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="hugeicons:view"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        View
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="lucide:edit"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Edit
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="fluent:delete-24-regular"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Delete
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="p-20">
+
+                        <!-- LEGEND -->
+                        <ul class="d-flex flex-wrap align-items-center justify-content-center mb-16 gap-3">
+                            <li class="d-flex align-items-center gap-8">
+                                <span class="w-12-px h-12-px rounded-circle bg-primary-600"></span>
+                                <span class="text-secondary-light text-sm fw-semibold">
+                                    Income:
+                                    <span class="text-primary-light fw-bold">${{ incomeTotal }}</span>
+                                </span>
+                            </li>
+                            <li class="d-flex align-items-center gap-8">
+                                <span class="w-12-px h-12-px rounded-circle bg-warning-600"></span>
+                                <span class="text-secondary-light text-sm fw-semibold">
+                                    Expense:
+                                    <span class="text-primary-light fw-bold">${{ expenseTotal }}</span>
+                                </span>
+                            </li>
+                        </ul>
+
+                        <!-- CHART -->
+                        <apx-chart *ngIf="incomeExpenseOptions" [series]="incomeExpenseOptions.series"
+                            [chart]="incomeExpenseOptions.chart" [xaxis]="incomeExpenseOptions.xaxis"
+                            [dataLabels]="incomeExpenseOptions.dataLabels" [stroke]="incomeExpenseOptions.stroke"
+                            [colors]="incomeExpenseOptions.colors" [tooltip]="incomeExpenseOptions.tooltip">
+                        </apx-chart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Top Teachers</h6>
+
+                        <div class="dropdown" style="position: relative;">
+                            <button type="button" (click)="toggleDropdown('topTeacher')">
+                                <iconify-icon icon="entypo:dots-three-vertical"
+                                    class="icon text-secondary-light"></iconify-icon>
+                            </button>
+
+                            <ul class="dropdown-menu p-12 border bg-base shadow"
+                                [class.show]="openDropdown === 'topTeacher'">
+
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="hugeicons:view"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        View
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="lucide:edit"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Edit
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="fluent:delete-24-regular"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Delete
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="ps-20 pt-20 pb-20">
+                        <div class="pe-20 d-flex flex-column gap-20 max-h-462-px overflow-y-auto scroll-sm">
+
+                            <!-- TEACHER ITEM -->
+                            <div class="d-flex align-items-center justify-content-between gap-16"
+                                *ngFor="let teacher of topTeachers">
+
+                                <div class="d-flex align-items-start gap-16">
+                                    <img [src]="teacher.img" alt="Thumbnail"
+                                        class="w-40-px h-40-px rounded-circle object-fit-cover">
+
+                                    <div>
+                                        <h6 class="mb-0 text-lg">{{ teacher.name }}</h6>
+                                        <span class="text-secondary-light text-sm mb-0">
+                                            {{ teacher.email }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="text-end">
+                                    <span class="d-block fw-semibold text-primary-light">
+                                        {{ teacher.subject }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">New Admissions</h6>
+
+                        <div class="dropdown" style="position: relative;">
+                            <button type="button" (click)="toggleDropdown('admissions')">
+                                <iconify-icon icon="entypo:dots-three-vertical"
+                                    class="icon text-secondary-light"></iconify-icon>
+                            </button>
+
+                            <ul class="dropdown-menu p-12 border bg-base shadow"
+                                [class.show]="openDropdown === 'admissions'">
+
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="hugeicons:view"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        View
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="lucide:edit"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Edit
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="fluent:delete-24-regular"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Delete
+                                    </button>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="p-20">
+
+                        <!-- CENTER TOTAL (chart placeholder) -->
+                        <div class="position-relative text-center">
+
+                            <!-- Chart placeholder (future Apex / SVG) -->
+                            <apx-chart *ngIf="admissionChartOptions" [series]="admissionChartOptions.series"
+                                [chart]="admissionChartOptions.chart" [labels]="admissionChartOptions.labels"
+                                [colors]="admissionChartOptions.colors"
+                                [plotOptions]="admissionChartOptions.plotOptions"
+                                [dataLabels]="admissionChartOptions.dataLabels" [legend]="admissionChartOptions.legend">
+                            </apx-chart>
+
+                            <div class="text-center position-absolute top-50 start-50 translate-middle">
+                                <h5 class="mb-4">{{ totalAdmissions }}</h5>
+                                <span class="text-secondary-light">Total Admissions</span>
+                            </div>
+                        </div>
+
+                        <!-- LEGEND -->
+                        <ul class="d-flex flex-wrap align-items-center justify-content-center mt-48 gap-24">
+
+                            <li class="d-flex align-items-center gap-2" *ngFor="let item of admissionStats">
+                                <span class="w-12-px h-12-px radius-2 rotate-45-deg" [ngClass]="item.color"></span>
+
+                                <div>
+                                    <span class="text-secondary-light fw-medium">
+                                        {{ item.label }}:
+                                        <span class="fw-bold text-primary-light">
+                                            {{ item.value }}
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4">
+            <div class="card radius-12 border-0 h-100">
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Top Student</h6>
+
+                    <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown">
+                            <iconify-icon icon="entypo:dots-three-vertical"
+                                class="icon text-secondary-light"></iconify-icon>
+                        </button>
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li><button class="dropdown-item">View</button></li>
+                            <li><button class="dropdown-item">Edit</button></li>
+                            <li><button class="dropdown-item text-danger">Delete</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body">
+                    <div class="d-flex flex-column gap-28">
+
+                        <!-- STUDENT LOOP -->
+                        <div *ngFor="let s of students"
+                            class="d-flex align-items-center justify-content-between gap-10">
+
+                            <!-- LEFT -->
+                            <div class="d-flex align-items-center gap-12">
+                                <span
+                                    class="w-44-px h-44-px rounded-circle d-flex justify-content-center align-items-center">
+                                    <img [src]="s.image" class="w-44-px h-44-px object-fit-cover rounded-circle">
+                                </span>
+                                <div>
+                                    <h6 class="text-sm mb-2">{{ s.name }}</h6>
+                                    <span class="text-xs text-secondary-light">Class: {{ s.class }}</span>
+                                </div>
+                            </div>
+
+                            <!-- RIGHT -->
+                            <div class="d-flex align-items-center gap-8">
+                                <span class="text-sm text-secondary-light">Marks</span>
+
+                                <span class="text-primary-light text-sm d-block text-end">
+                                    <svg class="radial-progress w-44-px" [attr.data-percentage]="s.marks"
+                                        viewBox="0 0 80 80">
+                                        <circle class="incomplete stroke-8-px opacity-02"
+                                            [ngClass]="getColorClass(s.marks)" cx="40" cy="40" r="35"></circle>
+
+                                        <circle class="complete stroke-8-px" [ngClass]="getColorClass(s.marks)" cx="40"
+                                            cy="40" r="35"></circle>
+
+                                        <text class="percentage fill-black" x="50%" y="57%"
+                                            transform="matrix(0, 1, -1, 0, 80, 0)">
+                                            {{ s.marks }}
+                                        </text>
+                                    </svg>
+                                </span>
+                            </div>
+
+                        </div>
+                        <!-- END LOOP -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

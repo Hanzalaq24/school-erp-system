@@ -1,0 +1,67 @@
+﻿src/app/certificate/certificate/certificate.ts(196,37): error TS18048: 'file' is possibly 'undefined'.
+src/app/classes/class-list/class-list.ts(4,26): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/classes/section/section.ts(4,26): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/core/services/library.service.ts(3,43): error TS6133: 'IssueReturnRecord' is declared but its value is never read.
+src/app/core/services/library.service.ts(3,62): error TS6133: 'BookIssueDetail' is declared but its value is never read.
+src/app/examination/exam-schedule/exam-schedule.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/FeesCollection/fees-type/fees-type.ts(3,26): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/guardian/add-new-guardian/add-new-guardian.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/guardian/add-new-guardian/add-new-guardian.ts(32,15): error TS6133: 'event' is declared but its value is never read.
+src/app/guardian/add-new-guardian/add-new-guardian.ts(42,38): error TS2345: Argument of type 'File | undefined' is not assignable to parameter of type 'File'.
+  Type 'undefined' is not assignable to type 'File'.
+src/app/guardian/edit-guardian/edit-guardian.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/guardian/edit-guardian/edit-guardian.ts(34,15): error TS6133: 'event' is declared but its value is never read.
+src/app/guardian/edit-guardian/edit-guardian.ts(44,38): error TS2345: Argument of type 'File | undefined' is not assignable to parameter of type 'File'.
+  Type 'undefined' is not assignable to type 'File'.
+src/app/guardian/guardian-details/guardian-details.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/home/home.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/home/index-2/index-2.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/home/index-3/index-3.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/home/index-4/index-4.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/home/index-5/index-5.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/hrm/add/add.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/hrm/add/add.ts(59,49): error TS2345: Argument of type 'File | undefined' is not assignable to parameter of type 'File'.
+  Type 'undefined' is not assignable to type 'File'.
+src/app/hrm/add/add.ts(79,49): error TS2345: Argument of type 'File | undefined' is not assignable to parameter of type 'File'.
+  Type 'undefined' is not assignable to type 'File'.
+src/app/hrm/hrm-employee-details/hrm-employee-details.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layout/footer/footer.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layout/layout.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layout/nav/nav.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layouts/breadcrumb-main/breadcrumb-main.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layouts/breadcrumb/breadcrumb.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layouts/theme-customization/theme-customization.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/layouts/theme-customization/theme-customization.ts(74,67): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string | null'.
+  Type 'undefined' is not assignable to type 'string | null'.
+src/app/leave/request/request.ts(2,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/leave/request/request.ts(212,9): error TS2532: Object is possibly 'undefined'.
+src/app/library/members/members.ts(3,26): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/library/members/members.ts(181,19): error TS6133: 'formData' is declared but its value is never read.
+src/app/library/members/members.ts(186,9): error TS2532: Object is possibly 'undefined'.
+src/app/message/message.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/message/message.ts(47,3): error TS2322: Type 'ChatUser | undefined' is not assignable to type 'ChatUser'.
+  Type 'undefined' is not assignable to type 'ChatUser'.
+src/app/role-access/role-access.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/role-access/role-access.ts(199,28): error TS2538: Type 'undefined' cannot be used as an index type.
+src/app/setting/currencies/currencies.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/setting/general/general.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/setting/language/language.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/setting/notification/notification.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/shared/components/icon/iconify-icon.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/student/add-new-student/add-new-student.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/student/edit-student/edit-student.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/student/student-details/student-details.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/student/student-details/student-details.ts(79,5): error TS2322: Type '(string | undefined)[]' is not assignable to type 'string[]'.
+  Type 'string | undefined' is not assignable to type 'string'.
+    Type 'undefined' is not assignable to type 'string'.
+src/app/subscription-plan/subscription-plan.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/teacher/add-new-teacher/add-new-teacher.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/teacher/add-new-teacher/add-new-teacher.ts(127,23): error TS2345: Argument of type 'File | undefined' is not assignable to parameter of type 'File'.
+  Type 'undefined' is not assignable to type 'File'.
+src/app/teacher/edit-teacher/edit-teacher.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/teacher/edit-teacher/edit-teacher.ts(127,23): error TS2345: Argument of type 'File | undefined' is not assignable to parameter of type 'File'.
+  Type 'undefined' is not assignable to type 'File'.
+src/app/teacher/teacher-details/teacher-details.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.
+src/app/teacher/teacher-details/teacher-details.ts(185,7): error TS2532: Object is possibly 'undefined'.
+src/app/teacher/teacher-details/teacher-details.ts(186,26): error TS2532: Object is possibly 'undefined'.
+src/app/teacher/teacher-time-table/teacher-time-table.ts(1,1): error TS6133: 'takeUntil' is declared but its value is never read.

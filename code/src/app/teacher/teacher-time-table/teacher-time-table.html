@@ -1,0 +1,277 @@
+<app-breadcrumb mainPageTitle="Teacher Time Table" middleText="Teacher" middleLink="/teachers/list"
+    currentPage="Teacher Time Table" btnText="Add Timetable" btnIconClass="ri-add-large-line"
+    btnClasses="my-sidebar-btn">
+</app-breadcrumb>
+<div class="mt-24">
+    <div class="card h-100">
+        <div
+            class="d-flex align-items-center justify-content-between flex-wrap gap-16 px-20 py-12 border-bottom border-neutral-200">
+            <div class="d-flex flex-wrap align-items-center gap-16">
+                <div class="dropdown">
+                    <button type="button"
+                        class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20 "
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                            <i class="ri-file-upload-line text-md line-height-1"></i>
+                            Export
+                        </span>
+                        <span class="">
+                            <i class="ri-arrow-down-s-line"></i>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu p-12 border bg-base shadow">
+                        <li>
+                            <button type="button"
+                                class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                data-bs-toggle="modal" data-bs-target="#exampleModalView">
+                                <i class="ri-file-3-line"></i>
+                                PDF
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button"
+                                class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                data-bs-toggle="modal" data-bs-target="#exampleModalEdit">
+                                <i class="ri-file-excel-line"></i>
+                                Excel
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <form class="navbar-search dt-search m-0">
+                    <input type="text" class="item-search-input dt-input bg-transparent radius-4" name="search"
+                        placeholder="Search...">
+                    <iconify-icon icon="ion:search-outline" class="icon"></iconify-icon>
+                </form>
+                <div class="dropdown">
+                    <button type="button"
+                        class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                            Filter
+                        </span>
+                        <span class="">
+                            <i class="ri-arrow-down-s-line"></i>
+                        </span>
+                    </button>
+                    <div class="dropdown-menu border bg-base shadow dropdown-menu-lg p-0">
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-8 px-16">
+                            <span class="fw-semibold text-lg text-primary-light">Filter</span>
+                            <button type="button">
+                                <i class="ri-close-large-line"></i>
+                            </button>
+                        </div>
+
+                        <form action="#" class="p-16">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="subject"
+                                        class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Gender</label>
+                                    <select id="subject" class="form-control form-select">
+                                        <option value="Select">Select Subject</option>
+                                        <option value="Match">Match</option>
+                                        <option value="English">English</option>
+                                        <option value="Bangla">Bangla</option>
+                                        <option value="Economics">Economics</option>
+                                        <option value="Physics">Physics</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="status"
+                                        class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Status</label>
+                                    <select id="status" class="form-control form-select">
+                                        <option value="Select">Select Status</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <button type="reset" class="btn btn-danger-200 text-danger-600 w-100">Reset</button>
+                                </div>
+                                <div class="col-6">
+                                    <button type="submit" class="btn btn-primary-600 w-100">Apply</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-20 d-flex flex-column gap-20">
+            <div class="overflow-x-auto d-flex scroll-sm pb-8">
+                <div class="d-flex gap-16 flex-shrink-0 flex-grow-1">
+                    <div class="flex-grow-1" *ngFor="let day of timetable">
+                        <h6 class="text-md mb-8">{{ day.day }}</h6>
+                        <div class="d-flex flex-column gap-16">
+                            <ng-container *ngFor="let classInfo of day.classes">
+                                <div class="attendance-card border radius-8 overflow-hidden"
+                                    *ngIf="!classInfo.isHoliday">
+                                    <h6 class="text-sm fw-semibold py-10 px-16 text-center mb-0 card-title"
+                                        [ngClass]="classInfo.color">
+                                        {{ classInfo.className }}
+                                    </h6>
+                                    <div class="px-10 py-16 d-flex flex-column gap-10">
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex line-height-1 text-secondary-light text-lg">
+                                                <i class="ri-book-open-line"></i>
+                                            </span>
+                                            <div class="text-primary-light text-sm d-flex">
+                                                <span class="w-64-px flex-shrink-0"> Subject </span>
+                                                <span class="flex-grow-1">: {{ classInfo.subject }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex line-height-1 text-secondary-light text-lg">
+                                                <i class="ri-building-4-line"></i>
+                                            </span>
+                                            <div class="text-primary-light text-sm d-flex">
+                                                <span class="w-64-px flex-shrink-0"> Room No </span>
+                                                <span class="flex-grow-1">: {{ classInfo.room }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex line-height-1 text-secondary-light text-lg">
+                                                <i class="ri-time-line"></i>
+                                            </span>
+                                            <div class="text-primary-light text-sm d-flex">
+                                                <span class="flex-grow-1">{{ classInfo.time }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="attendance-card border radius-8 overflow-hidden"
+                                    *ngIf="classInfo.isHoliday">
+                                    <h6
+                                        class="text-sm bg-warning-100 text-warning-600 fw-semibold py-10 px-16 text-center mb-0 card-title">
+                                        Holiday
+                                    </h6>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div
+    class="my-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100 translate-x-full duration-300 active-translate-0">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Add New Timetable</h5>
+        <button type="button" class="close-my-sidebar text-danger-600 text-lg d-flex">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form action="#" class="d-flex flex-column p-20">
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <div class="">
+                    <label for="timetableDay" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Day
+                    </label>
+                    <select id="timetableDay" class="form-control form-select">
+                        <option value="Select a Day" selected disabled>Select a Day</option>
+                        <option value="Sunday">Sunday</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="">
+                    <label for="timetableSelectTeacher"
+                        class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Teacher
+                    </label>
+                    <select id="timetableSelectTeacher" class="form-control form-select">
+                        <option value="Select a teacher" selected disabled>Select a teacher</option>
+                        <option value="John Doe">John Doe</option>
+                        <option value="John Alex">John Alex</option>
+                        <option value="Bill Gets">Bill Gets</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="">
+                    <label for="selectClass" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Class
+                    </label>
+                    <select id="selectClass" class="form-control form-select">
+                        <option value="Select a class" selected disabled>Select a class</option>
+                        <option value="One">One</option>
+                        <option value="Two">Two</option>
+                        <option value="Three">Three</option>
+                        <option value="Four">Four</option>
+                        <option value="Five">Five</option>
+                        <option value="Six">Six</option>
+                        <option value="Seven">Seven</option>
+                        <option value="Eight">Eight</option>
+                        <option value="Nice">Nice</option>
+                        <option value="Ten">Ten</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="">
+                    <label for="selectSubject"
+                        class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Subject
+                    </label>
+                    <select id="selectSubject" class="form-control form-select">
+                        <option value="Select a subject" selected disabled>Select a subject</option>
+                        <option value="One">One</option>
+                        <option value="Two">Two</option>
+                        <option value="Three">Three</option>
+                        <option value="Four">Four</option>
+                        <option value="Five">Five</option>
+                        <option value="Six">Six</option>
+                        <option value="Seven">Seven</option>
+                        <option value="Eight">Eight</option>
+                        <option value="Nice">Nice</option>
+                        <option value="Ten">Ten</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="">
+                    <label for="selectRoom" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Room No
+                    </label>
+                    <select id="selectRoom" class="form-control form-select">
+                        <option value="Select a Room No" selected disabled>Select a Room No</option>
+                        <option value="101">101</option>
+                        <option value="102">102</option>
+                        <option value="103">103</option>
+                        <option value="104">104</option>
+                        <option value="105">105</option>
+                        <option value="106">106</option>
+                        <option value="107">107</option>
+                        <option value="108">108</option>
+                        <option value="109">109</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="">
+                    <label for="fromDate" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">From Date
+                    </label>
+                    <input type="date" class="form-control" id="fromDate">
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="reset"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8 max-w-156-px w-100">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="overlay"></div>

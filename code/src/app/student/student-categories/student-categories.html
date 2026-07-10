@@ -1,0 +1,172 @@
+<app-breadcrumb mainPageTitle="Student Categories" currentPage="Student Categories" btnText="New Category"
+    (btnClick)="openSidebar()">
+</app-breadcrumb>
+
+
+<div class="mt-24">
+    <div class="card h-100">
+        <div class="card-body p-0 dataTable-wrapper">
+
+            <app-pagination-table [data]="filteredCategories" #pager>
+                <!-- Projected Controls -->
+                <div table-controls class="d-flex flex-wrap align-items-center gap-16">
+
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20 "
+                            data-bs-toggle="dropdown" aria-expanded="false">
+
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                <i class="ri-file-upload-line text-md line-height-1"></i>
+                                Export
+                            </span>
+
+                            <span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportPDF()">
+                                    <i class="ri-file-3-line"></i>
+                                    PDF
+                                </button>
+                            </li>
+
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportExcel()">
+                                    <i class="ri-file-excel-line"></i>
+                                    Excel
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <form class="navbar-search dt-search m-0" [formGroup]="searchControl" (submit)="$event.preventDefault()">
+                        <input type="text" class="dt-input bg-transparent radius-4" aria-controls="dataTable"
+                            formControlName="searchText" placeholder="Search..." (input)="onSearch()" />
+                        <iconify-icon icon="ion:search-outline" class="icon"></iconify-icon>
+                    </form>
+
+                </div>
+
+                <!-- Projected Table -->
+                <table class="table data-table bordered-table mb-0" id="dataTable" data-page-length='10'>
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                    <label class="form-check-label" for="selectAll">
+                                        S.L
+                                    </label>
+                                </div>
+                            </th>
+                            <th scope="col">Category Name</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr *ngFor="let item of pager.paginatedData; let i = index">
+                            <td>
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox" [id]="'check-' + i">
+                                    <label class="form-check-label" [for]="'check-' + i">{{ ((pager.currentPage - 1)
+                                        * pager.rowsPerPage + i + 1).toString().padStart(2,'0') }}</label>
+                                </div>
+                            </td>
+
+                            <td><span class="">{{ item.name }}</span></td>
+
+                            <td>
+                                <span class="px-24 py-4 radius-4 fw-medium text-sm" [ngClass]="item.status === 'Active'
+          ? 'bg-success-100 text-success-600'
+          : 'bg-danger-100 text-danger-600'">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <button type="button" class="text-primary-light text-xl" data-bs-toggle="dropdown"
+                                        data-bs-display="static" aria-expanded="false">
+                                        <iconify-icon icon="tabler:dots-vertical"></iconify-icon>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-menu-lg-end border p-12">
+                                        <li>
+                                            <button
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6"
+                                                type="button" (click)="edit(item)">
+                                                <i class="ri-edit-2-line"></i>Edit
+                                            </button>
+                                        </li>
+
+                                        <li>
+                                            <button
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6"
+                                                type="button" (click)="delete(item)">
+                                                <i class="ri-delete-bin-6-line"></i>Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr *ngIf="pager.paginatedData.length === 0">
+                            <td colspan="4" class="text-center py-20 text-secondary-light">No categories found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </app-pagination-table>
+
+            <div class="my-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100 translate-x-full duration-300"
+                [class.active-translate-0]="isSidebarOpen">
+                <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+                    <h5 class="text-lg mb-0">Add New Student Category</h5>
+                    <button type="button" (click)="closeSidebar()"
+                        class="close-my-sidebar text-danger-600 text-lg d-flex">
+                        <i class="ri-close-large-line"></i>
+                    </button>
+                </div>
+                <form [formGroup]="categoryForm" (ngSubmit)="submitAddCategory()" class="d-flex flex-column gap-20 p-20">
+                    <div class="">
+                        <label for="studentCategoryName"
+                            class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Student
+                            Category Name </label>
+                        <input type="text" class="form-control" id="studentCategoryName"
+                            formControlName="name" placeholder="Enter Student Category Name">
+                    </div>
+                    <div class="">
+                        <label for="studentStatus"
+                            class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Status</label>
+                        <select id="studentStatus" class="form-control form-select" formControlName="status">
+                            <option value="" disabled>Select a Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                        <button type="button" (click)="closeSidebar()"
+                            class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                            Cancel
+                        </button>
+                        <button type="submit" [disabled]="categoryForm.invalid"
+                            class="btn btn-primary-600 text-md px-48 py-12 radius-8">
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

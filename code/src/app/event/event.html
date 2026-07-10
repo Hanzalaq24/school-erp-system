@@ -1,0 +1,384 @@
+<app-breadcrumb mainPageTitle="Event" middleText="Event" middleLink="/event" currentPage="Event" btnText="Add Event"
+    btnIconClass="ri-add-large-line" (btnClick)="openCollectSidebar()">
+</app-breadcrumb>
+
+<div class="mt-24">
+    <div class="row gy-4">
+        <!-- Events List Sidebar -->
+        <div class="col-xxl-3 col-lg-4">
+            <div class="card h-100 p-0">
+                <div class="card-body p-24">
+                    <h6 class="text-lg mb-16">Upcoming Events</h6>
+                    <div class="mt-8">
+                        <div *ngFor="let event of upcomingEvents"
+                            class="event-item d-flex align-items-center justify-content-between gap-4 pb-16 mb-16 border border-start-0 border-end-0 border-top-0">
+                            <div class="">
+                                <div class="d-flex align-items-center gap-10">
+                                    <span
+                                        [class]="'w-12-px h-12-px rounded-circle fw-medium ' + getColorClass(event.label)"></span>
+                                    <span class="text-secondary-light text-sm">{{ formatDateTime(event.start) }}</span>
+                                </div>
+                                <span class="text-primary-light fw-semibold text-md mt-4">{{ event.title }}</span>
+                            </div>
+                            <div class="dropdown">
+                                <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <iconify-icon icon="entypo:dots-three-vertical"
+                                        class="icon text-secondary-light"></iconify-icon>
+                                </button>
+                                <ul class="dropdown-menu p-12 border bg-base shadow">
+                                    <li>
+                                        <button type="button"
+                                            class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                            (click)="selectedEvent = event; showViewModal = true">
+                                            <iconify-icon icon="hugeicons:view"
+                                                class="icon text-lg line-height-1"></iconify-icon>
+                                            View
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button"
+                                            class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                            (click)="openEditSidebar(event)">
+                                            <iconify-icon icon="lucide:edit"
+                                                class="icon text-lg line-height-1"></iconify-icon>
+                                            Edit
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button"
+                                            class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10"
+                                            (click)="openDeleteModal(event)">
+                                            <iconify-icon icon="fluent:delete-24-regular"
+                                                class="icon text-lg line-height-1"></iconify-icon>
+                                            Delete
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="col-xxl-9 col-lg-8">
+            <div class="card h-100 p-0">
+                <div class="card-body p-24">
+                    <div id='wrap'>
+                        <div id='calendar'></div>
+                        <div style='clear:both'></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Event Sidebar -->
+<div *ngIf="showAddSidebar"
+    class="my-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Add New Event</h5>
+        <button type="button" class="close-my-sidebar text-danger-600 text-lg d-flex" (click)="closeAddSidebar()">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form (submit)="addEvent(); $event.preventDefault()" class="p-20">
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="eventTitle" class="form-label fw-semibold text-primary-light text-sm mb-8">
+                    Event Title <span class="text-danger-600">*</span>
+                </label>
+                <input type="text" class="form-control radius-8" id="eventTitle" [(ngModel)]="newEvent.title"
+                    name="eventTitle" placeholder="Enter Event Title" required>
+            </div>
+            <div class="col-md-6">
+                <label for="startDate" class="form-label fw-semibold text-primary-light text-sm mb-8">Start Date</label>
+                <div class="position-relative">
+                    <input class="form-control radius-8 bg-base" id="startDate" type="text"
+                        placeholder="03/12/2024, 10:30 AM">
+                    <span class="position-absolute end-0 top-50 translate-middle-y me-12 line-height-1">
+                        <iconify-icon icon="solar:calendar-linear" class="icon text-lg"></iconify-icon>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="endDate" class="form-label fw-semibold text-primary-light text-sm mb-8">End Date</label>
+                <div class="position-relative">
+                    <input class="form-control radius-8 bg-base" id="endDate" type="text"
+                        placeholder="03/12/2024, 2:30 PM">
+                    <span class="position-absolute end-0 top-50 translate-middle-y me-12 line-height-1">
+                        <iconify-icon icon="solar:calendar-linear" class="icon text-lg"></iconify-icon>
+                    </span>
+                </div>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold text-primary-light text-sm mb-8">Label</label>
+                <div class="d-flex align-items-center flex-wrap gap-28">
+                    <div class="form-check checked-success d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="label" id="Personal"
+                            (change)="onLabelChange('Personal')" [checked]="newEvent.label === 'Personal'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="Personal">
+                            <span class="w-8-px h-8-px bg-success-600 rounded-circle"></span>
+                            Personal
+                        </label>
+                    </div>
+                    <div class="form-check checked-primary d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="label" id="Business"
+                            (change)="onLabelChange('Business')" [checked]="newEvent.label === 'Business'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="Business">
+                            <span class="w-8-px h-8-px bg-primary-600 rounded-circle"></span>
+                            Business
+                        </label>
+                    </div>
+                    <div class="form-check checked-warning d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="label" id="Family"
+                            (change)="onLabelChange('Family')" [checked]="newEvent.label === 'Family'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="Family">
+                            <span class="w-8-px h-8-px bg-warning-600 rounded-circle"></span>
+                            Family
+                        </label>
+                    </div>
+                    <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="label" id="Important"
+                            (change)="onLabelChange('Important')" [checked]="newEvent.label === 'Important'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="Important">
+                            <span class="w-8-px h-8-px bg-lilac-600 rounded-circle"></span>
+                            Important
+                        </label>
+                    </div>
+                    <div class="form-check checked-danger d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="label" id="Holiday"
+                            (change)="onLabelChange('Holiday')" [checked]="newEvent.label === 'Holiday'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="Holiday">
+                            <span class="w-8-px h-8-px bg-danger-600 rounded-circle"></span>
+                            Holiday
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label for="desc" class="form-label fw-semibold text-primary-light text-sm mb-8">Description</label>
+                <textarea class="form-control" id="desc" rows="4" cols="50" [(ngModel)]="newEvent.description"
+                    name="description" placeholder="Write event description"></textarea>
+            </div>
+
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="button"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8"
+                        (click)="closeAddSidebar()">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8 max-w-156-px w-100">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Edit Event Sidebar -->
+<div *ngIf="showEditSidebar"
+    class="edit-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Edit Event</h5>
+        <button type="button" class="close-edit-sidebar text-danger-600 text-lg d-flex" (click)="closeEditSidebar()">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form (submit)="updateEvent(); $event.preventDefault()" class="p-20" *ngIf="editingEvent">
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="eventTitleEdit" class="form-label fw-semibold text-primary-light text-sm mb-8">
+                    Event Title <span class="text-danger-600">*</span>
+                </label>
+                <input type="text" class="form-control radius-8" id="eventTitleEdit" [(ngModel)]="editingEvent.title"
+                    name="eventTitleEdit" placeholder="Enter Event Title" required>
+            </div>
+            <div class="col-md-6">
+                <label for="startDateEdit" class="form-label fw-semibold text-primary-light text-sm mb-8">Start
+                    Date</label>
+                <div class="position-relative">
+                    <input class="form-control radius-8 bg-base" id="startDateEdit" type="text"
+                        placeholder="03/12/2024, 10:30 AM">
+                    <span class="position-absolute end-0 top-50 translate-middle-y me-12 line-height-1">
+                        <iconify-icon icon="solar:calendar-linear" class="icon text-lg"></iconify-icon>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="endDateEdit" class="form-label fw-semibold text-primary-light text-sm mb-8">End Date</label>
+                <div class="position-relative">
+                    <input class="form-control radius-8 bg-base" id="endDateEdit" type="text"
+                        placeholder="03/12/2024, 2:30 PM">
+                    <span class="position-absolute end-0 top-50 translate-middle-y me-12 line-height-1">
+                        <iconify-icon icon="solar:calendar-linear" class="icon text-lg"></iconify-icon>
+                    </span>
+                </div>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold text-primary-light text-sm mb-8">Label</label>
+                <div class="d-flex align-items-center flex-wrap gap-28">
+                    <div class="form-check checked-success d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="labelEdit" id="PersonalEdit"
+                            (change)="onLabelChangeEdit('Personal')" [checked]="editingEvent.label === 'Personal'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="PersonalEdit">
+                            <span class="w-8-px h-8-px bg-success-600 rounded-circle"></span>
+                            Personal
+                        </label>
+                    </div>
+                    <div class="form-check checked-primary d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="labelEdit" id="BusinessEdit"
+                            (change)="onLabelChangeEdit('Business')" [checked]="editingEvent.label === 'Business'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="BusinessEdit">
+                            <span class="w-8-px h-8-px bg-primary-600 rounded-circle"></span>
+                            Business
+                        </label>
+                    </div>
+                    <div class="form-check checked-warning d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="labelEdit" id="FamilyEdit"
+                            (change)="onLabelChangeEdit('Family')" [checked]="editingEvent.label === 'Family'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="FamilyEdit">
+                            <span class="w-8-px h-8-px bg-warning-600 rounded-circle"></span>
+                            Family
+                        </label>
+                    </div>
+                    <div class="form-check checked-secondary d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="labelEdit" id="ImportantEdit"
+                            (change)="onLabelChangeEdit('Important')" [checked]="editingEvent.label === 'Important'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="ImportantEdit">
+                            <span class="w-8-px h-8-px bg-lilac-600 rounded-circle"></span>
+                            Important
+                        </label>
+                    </div>
+                    <div class="form-check checked-danger d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="radio" name="labelEdit" id="HolidayEdit"
+                            (change)="onLabelChangeEdit('Holiday')" [checked]="editingEvent.label === 'Holiday'">
+                        <label
+                            class="form-check-label line-height-1 fw-medium text-secondary-light text-sm d-flex align-items-center gap-1"
+                            for="HolidayEdit">
+                            <span class="w-8-px h-8-px bg-danger-600 rounded-circle"></span>
+                            Holiday
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label for="descEdit" class="form-label fw-semibold text-primary-light text-sm mb-8">Description</label>
+                <textarea class="form-control" id="descEdit" rows="4" cols="50" [(ngModel)]="editingEvent.description"
+                    name="descriptionEdit" placeholder="Write event description"></textarea>
+            </div>
+
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="button"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8"
+                        (click)="closeEditSidebar()">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8 max-w-156-px w-100">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- View Event Modal -->
+<div class="modal fade" [class.show]="showViewModal" [style.display]="showViewModal ? 'block' : 'none'" tabindex="-1"
+    aria-labelledby="viewModalLabel" [attr.aria-hidden]="!showViewModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border border-top-0 border-start-0 border-end-0">
+                <span class="modal-title fs-5 d-block" id="viewModalLabel">View Details</span>
+                <button type="button" class="btn-close" (click)="closeViewModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24" *ngIf="selectedEvent">
+                <div class="mb-12">
+                    <span class="text-secondary-light txt-sm fw-medium">Title</span>
+                    <h6 class="text-primary-light fw-semibold text-md mb-0 mt-4">{{ selectedEvent.title }}</h6>
+                </div>
+                <div class="mb-12">
+                    <span class="text-secondary-light txt-sm fw-medium">Start Date</span>
+                    <h6 class="text-primary-light fw-semibold text-md mb-0 mt-4">{{ formatDateTime(selectedEvent.start)
+                        }}</h6>
+                </div>
+                <div class="mb-12">
+                    <span class="text-secondary-light txt-sm fw-medium">End Date</span>
+                    <h6 class="text-primary-light fw-semibold text-md mb-0 mt-4">{{ formatDateTime(selectedEvent.end ||
+                        '') }}</h6>
+                </div>
+                <div class="mb-12">
+                    <span class="text-secondary-light txt-sm fw-medium">Description</span>
+                    <h6 class="text-primary-light fw-semibold text-md mb-0 mt-4">{{ selectedEvent.description || 'N/A'
+                        }}</h6>
+                </div>
+                <div class="mb-12">
+                    <span class="text-secondary-light txt-sm fw-medium">Label</span>
+                    <h6 class="text-primary-light fw-semibold text-md mb-0 mt-4 d-flex align-items-center gap-2">
+                        <span [class]="'w-8-px h-8-px rounded-circle ' + getColorClass(selectedEvent.label)"></span>
+                        {{ selectedEvent.label }}
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade" [class.show]="showViewModal" *ngIf="showViewModal"></div>
+
+<!-- Delete Modal -->
+<div class="modal fade" [class.show]="showDeleteModal" [style.display]="showDeleteModal ? 'block' : 'none'"
+    tabindex="-1" aria-labelledby="deleteModalLabel" [attr.aria-hidden]="!showDeleteModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-header py-16 px-24 border-bottom border-neutral-200">
+                <h5 class="modal-title fs-5" id="deleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" (click)="closeDeleteModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-24 text-center" *ngIf="selectedEvent">
+                <div
+                    class="w-80-px h-80-px bg-danger-100 text-danger-600 rounded-circle d-inline-flex justify-content-center align-items-center mb-16">
+                    <iconify-icon icon="mdi:delete-alert" class="text-4xl"></iconify-icon>
+                </div>
+                <h4>Are you sure?</h4>
+                <p class="text-secondary-light">Do you really want to delete the event "{{ selectedEvent.title }}"? This
+                    action cannot be undone.</p>
+            </div>
+            <div class="modal-footer py-16 px-24 border-top border-neutral-200">
+                <button type="button" class="btn btn-secondary" (click)="closeDeleteModal()">Cancel</button>
+                <button type="button" class="btn btn-danger-600" (click)="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade" [class.show]="showDeleteModal" *ngIf="showDeleteModal"></div>
+
+<!-- Overlay -->
+<div class="overlay" [class.active]="showAddSidebar || showEditSidebar"
+    (click)="showAddSidebar ? closeAddSidebar() : closeEditSidebar()"></div>

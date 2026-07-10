@@ -1,0 +1,482 @@
+<app-breadcrumb-main [mainPageTitle]="pageTitle" [mainPageDescription]="pageDesc">
+</app-breadcrumb-main>
+
+<div class="mt-24">
+    <div class="row gy-4">
+
+        <div class="col-xxl-7">
+            <div class="card radius-12 border-0 h-100">
+                <div class="card-body p-24">
+                    <div class="row g-3">
+
+                        <!-- PROFILE -->
+                        <div class="col-md-5">
+                            <div
+                                class="radius-8 overflow-hidden position-relative z-1 h-100 py-32 px-20 text-center d-flex justify-content-center align-items-center">
+                                <img [src]="teacher.bg"
+                                    class="position-absolute start-0 top-0 w-100 h-100 object-fit-cover z-n1">
+
+                                <div>
+                                    <span class="mb-12">
+                                        <img [src]="teacher.image" class="rounded-circle object-fit-cover">
+                                    </span>
+                                    <h6 class="text-white">{{ teacher.name }}</h6>
+                                    <span class="text-white text-lg d-block">Class: {{ teacher.class }}</span>
+                                    <span class="text-white text-lg d-block">{{ teacher.subject }}</span>
+                                    <div class="mt-12">
+                                        <a href="edit-teacher.html"
+                                            class="px-20 py-8 text-white bg-white bg-opacity-10 radius-6 fw-medium text-lg">Edit
+                                            Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- WIDGETS -->
+                        <div class="col-md-7">
+                            <div class="row g-3">
+
+                                <div class="col-sm-6 col-xs-6" *ngFor="let w of widgets">
+                                    <div class="radius-8 py-24 px-16 text-center" [ngClass]="w.bg">
+
+                                        <span
+                                            class="w-48-px h-48-px d-inline-flex justify-content-center align-items-center rounded-circle border"
+                                            [ngClass]="w.border">
+                                            <img [src]="w.icon">
+                                        </span>
+
+                                        <span class="text-secondary-light fw-medium d-block mt-12">{{ w.title }}</span>
+                                        <h5 class="text-primary-light">{{ w.value }}</h5>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-5">
+            <div class="card radius-12 border-0 h-100">
+
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Attendance</h6>
+
+                    <select class="form-select bg-base form-select-sm w-auto radius-8">
+                        <option>Yearly</option>
+                        <option>Monthly</option>
+                        <option>Weekly</option>
+                        <option>Today</option>
+                    </select>
+                </div>
+
+                <div class="card-body py-24 d-flex flex-column justify-content-center">
+                    <div class="d-flex align-items-center gap-20 flex-sm-nowrap flex-wrap justify-content-around">
+
+                        <!-- LEFT STATS -->
+                        <div class="d-flex flex-column gap-12">
+
+                            <div class="d-flex align-items-center gap-12" *ngFor="let a of attendance">
+                                <div>
+                                    <span class="w-20-px h-20-px rounded-circle position-relative"
+                                        [style.background]="a.color">
+                                        <span
+                                            class="w-10-px h-10-px bg-white rounded-circle position-absolute top-50 start-50 translate-middle"></span>
+                                    </span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">{{ a.value }}</h6>
+                                    <p class="text-secondary-light text-sm mb-0">{{ a.label }}</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- DONUT CHART -->
+                        <div class="text-center">
+                            <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart"
+                                [labels]="chartOptions.labels" [colors]="chartOptions.colors"
+                                [plotOptions]="chartOptions.plotOptions" [responsive]="chartOptions.responsive"
+                                [dataLabels]="chartOptions.dataLabels" [legend]="chartOptions.legend"
+                                [stroke]="chartOptions.stroke">
+                            </apx-chart>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Notice Board</h6>
+
+                        <div class="dropdown">
+                            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <iconify-icon icon="entypo:dots-three-vertical"
+                                    class="icon text-secondary-light"></iconify-icon>
+                            </button>
+
+                            <ul class="dropdown-menu p-12 border bg-base shadow">
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="hugeicons:view"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        View
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="lucide:edit"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Edit
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button"
+                                        class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                        <iconify-icon icon="fluent:delete-24-regular"
+                                            class="icon text-lg line-height-1"></iconify-icon>
+                                        Delete
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="ps-20 pt-20 pb-20">
+                        <div class="pe-20 d-flex flex-column gap-28 overflow-y-auto max-h-490-px scroll-sm">
+
+                            <div *ngFor="let notice of notices" class="d-flex align-items-start gap-16">
+
+                                <img [src]="notice.image" alt="Thumbnail"
+                                    class="w-40-px h-40-px rounded-circle object-fit-cover flex-shrink-0">
+
+                                <div>
+                                    <h6 class="mb-4 text-lg">{{ notice.name }}</h6>
+                                    <p class="text-secondary-light text-sm mb-0">
+                                        {{ notice.message }}
+                                    </p>
+                                    <span class="text-secondary-light text-sm mb-0 mt-4 d-block">
+                                        {{ notice.date }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Upcoming Events</h6>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="ps-20 pt-20 pb-20">
+                        <div class="pe-20 d-flex flex-column gap-28 overflow-y-auto max-h-490-px scroll-sm">
+
+                            <div *ngFor="let ev of events"
+                                class="d-flex align-items-center justify-content-between gap-16">
+
+                                <div class="ps-10 border-start-width-3-px" [ngClass]="ev.color">
+                                    <div class="d-flex align-items-end gap-6">
+                                        <h6 class="text-lg fw-normal mb-0">{{ ev.time }}</h6>
+                                        <span class="text-xs text-secondary-light line-height-1 mb-2">{{ ev.ampm
+                                            }}</span>
+                                    </div>
+
+                                    <p class="text-secondary-light mt-4 mb-2 text-sm">
+                                        {{ ev.title }}
+                                    </p>
+
+                                    <p class="text-xs text-secondary-light mb-0">
+                                        Lead by
+                                        <a href="javascript:void(0)" class="text-primary-600 hover-underline">
+                                            {{ ev.lead }}
+                                        </a>
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <a href="javascript:void(0)"
+                                        class="py-6 px-16 radius-4 bg-neutral-100 text-secondary-light fw-semibold bg-hover-primary-600 hover-text-white">
+                                        View
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card h-100">
+                <div class="card-body p-0">
+
+                    <!-- HEADER -->
+                    <div
+                        class="d-flex flex-wrap align-items-center justify-content-between px-20 py-16 border-bottom border-neutral-200">
+                        <h6 class="text-lg mb-0">Calendar</h6>
+                    </div>
+
+                    <!-- CALENDAR UI (static structure same) -->
+                    <div class="p-20">
+                        <div class="calendar">
+
+                            <!-- HEADER -->
+                            <div class="calendar__header calendar-header-pill">
+                                <button type="button" class="calendar-nav-btn" (click)="prevMonth()">
+                                    <i class="ri-arrow-left-s-line"></i>
+                                </button>
+
+                                <p class="display text-md fw-semibold mb-0">
+                                    {{ calendarTitle }}
+                                </p>
+
+                                <button type="button" class="calendar-nav-btn" (click)="nextMonth()">
+                                    <i class="ri-arrow-right-s-line"></i>
+                                </button>
+                            </div>
+
+
+                            <!-- WEEK DAYS -->
+                            <div class="calendar__week week calendar-week-grid">
+                                <div class="calendar__week-text">Su</div>
+                                <div class="calendar__week-text">Mo</div>
+                                <div class="calendar__week-text">Tu</div>
+                                <div class="calendar__week-text">We</div>
+                                <div class="calendar__week-text">Th</div>
+                                <div class="calendar__week-text">Fr</div>
+                                <div class="calendar__week-text">Sa</div>
+                            </div>
+
+                            <!-- DAYS GRID -->
+                            <div class="days calendar-days-grid">
+                                <div *ngFor="let day of daysInMonth" (click)="selectDate(day)" class="day-item"
+                                    [ngClass]="{
+      'opacity-0': day === 0,
+      'active-day': day === selectedDate,
+      'today-day': isToday(day)
+    }">
+                                    {{ day !== 0 ? day : '' }}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-8">
+            <div class="card radius-12 border-0">
+
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Student Marks</h6>
+
+                    <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <iconify-icon icon="entypo:dots-three-vertical"
+                                class="icon text-secondary-light"></iconify-icon>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                    <iconify-icon icon="hugeicons:view"
+                                        class="icon text-lg line-height-1"></iconify-icon>
+                                    View
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
+                                    <iconify-icon icon="lucide:edit" class="icon text-lg line-height-1"></iconify-icon>
+                                    Edit
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="delete-item dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-danger-100 text-hover-danger-600 d-flex align-items-center gap-10">
+                                    <iconify-icon icon="fluent:delete-24-regular"
+                                        class="icon text-lg line-height-1"></iconify-icon>
+                                    Delete
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TABLE -->
+                <div class="card-body p-0">
+                    <div class="table-responsive scroll-sm">
+                        <table class="table bordered-table mb-0 data-table">
+                            <thead>
+                                <tr>
+                                    <th>Admission No</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Marks%</th>
+                                    <th>CGPA</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr *ngFor="let s of students">
+
+                                    <td class="py-10-px">
+                                        <span class="text-primary-600">{{ s.admissionNo }}</span>
+                                    </td>
+
+                                    <td class="py-10-px">
+                                        <div class="d-flex align-items-center">
+                                            <img [src]="s.image" alt="Image" class="flex-shrink-0 me-12 radius-8">
+                                            <div>
+                                                <h6 class="text-md mb-0 fw-medium">{{ s.name }}</h6>
+                                                <span>Roll No: <span class="fw-semibold">{{ s.roll }}</span></span>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td class="py-10-px">{{ s.class }}</td>
+                                    <td class="py-10-px">{{ s.marks }}</td>
+                                    <td class="py-10-px">{{ s.cgpa }}</td>
+
+                                    <td class="py-10-px">
+                                        <span *ngIf="s.status === 'Pass'"
+                                            class="bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm">
+                                            Pass
+                                        </span>
+
+                                        <span *ngIf="s.status === 'Fail'"
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">
+                                            Fail
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+
+                        </table>
+                        <!-- TABLE FOOTER -->
+                        <div
+                            class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-20 py-12 border-top">
+
+                            <!-- LEFT TEXT -->
+                            <span class="text-secondary-light fw-medium">
+                                Showing 1 to {{ students.length }} of {{ students.length }} entries
+                            </span>
+
+                            <!-- RIGHT PAGINATION -->
+                            <ul class="pagination d-flex align-items-center gap-8 mb-0">
+
+                                <li class="page-item">
+                                    <a class="px-12 py-4 radius-8" href="javascript:void(0)">«</a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a class="px-12 py-4 radius-8" href="javascript:void(0)">‹</a>
+                                </li>
+
+                                <li class="page-item active">
+                                    <a class="px-12 py-4 radius-8 bg-primary-600 text-white"
+                                        href="javascript:void(0)">1</a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a class="px-12 py-4 radius-8" href="javascript:void(0)">›</a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a class="px-12 py-4 radius-8" href="javascript:void(0)">»</a>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-lg-6">
+            <div class="card radius-12 border-0">
+
+                <!-- HEADER -->
+                <div
+                    class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                    <h6 class="mb-2 fw-bold text-lg">Leave Status</h6>
+
+                    <select class="form-select bg-base form-select-sm w-auto radius-8" [(ngModel)]="filter">
+                        <option>Yearly</option>
+                        <option>Monthly</option>
+                        <option>Weekly</option>
+                        <option>Today</option>
+                    </select>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body pe-0">
+                    <div class="d-flex flex-column max-h-494-px overflow-y-auto scroll-sm pe-20">
+
+                        <div *ngFor="let leave of leaveList"
+                            class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+
+                            <div class="flex-grow-1">
+                                <h6 class="text-lg mb-0 fw-medium">{{ leave.title }}</h6>
+                                <span class="text-sm text-secondary-light fw-medium">Date: {{ leave.date }}</span>
+                            </div>
+
+                            <div>
+                                <span *ngIf="leave.status === 'Pending'"
+                                    class="bg-warning-100 text-warning-600 px-24 py-4 radius-4 fw-medium text-sm">
+                                    Pending
+                                </span>
+
+                                <span *ngIf="leave.status === 'Accepted'"
+                                    class="bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm">
+                                    Accepted
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

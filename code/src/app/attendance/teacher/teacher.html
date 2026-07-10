@@ -1,0 +1,182 @@
+<app-breadcrumb mainPageTitle="Teacher Attendance" currentPage="Teacher Attendance">
+</app-breadcrumb>
+
+<div class="mt-24">
+    <div class="card h-100">
+        <div class="card-body p-0">
+            <app-pagination-table [data]="(filteredTeacherAttendance$ | async) || []" #pager>
+                <!-- Projected: Table Controls -->
+                <div table-controls class="d-flex flex-wrap align-items-center gap-16">
+                    <!-- ========== Export ========== -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                <i class="ri-file-upload-line text-md line-height-1"></i>
+                                Export
+                            </span>
+                            <span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportPDF()">
+                                    <i class="ri-file-3-line"></i>
+                                    PDF
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportExcel()">
+                                    <i class="ri-file-excel-line"></i>
+                                    Excel
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ========== Search ========== -->
+                    <form class="navbar-search dt-search m-0" [formGroup]="searchControl" (submit)="$event.preventDefault()">
+                        <input type="text" class="dt-input bg-transparent radius-4" placeholder="Search..."
+                            formControlName="searchText" />
+
+                        <i class="ri-search-line icon"></i>
+                    </form>
+
+                    <!-- ========== Filter ========== -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                Filter
+                            </span>
+                            <span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+
+                        <div class="dropdown-menu border bg-base shadow dropdown-menu-lg p-0">
+                            <div class="d-flex align-items-center justify-content-between border-bottom py-8 px-16">
+                                <span class="fw-semibold text-lg text-primary-light">Filter</span>
+                                <button type="button">
+                                    <i class="ri-close-large-line"></i>
+                                </button>
+                            </div>
+
+                            <form class="p-16" [formGroup]="filterForm" (submit)="applyFilter(); $event.preventDefault()">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="subject"
+                                            class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Subject</label>
+                                        <select id="subject" class="form-control form-select" formControlName="subject">
+                                            <option value="">All Subjects</option>
+                                            <option *ngFor="let subject of subjects" [value]="subject">{{ subject }}</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="date"
+                                            class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Date</label>
+                                        <input type="date" class="form-control" id="date" formControlName="date">
+                                    </div>
+                                    <div class="col-6">
+                                        <button type="button" (click)="resetFilter()"
+                                            class="btn btn-danger-200 text-danger-600 w-100">Reset</button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button type="submit" class="btn btn-primary-600 w-100">Apply</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projected: Table -->
+                <table class="table bordered-table mb-0 data-table" id="dataTable" data-page-length='10'>
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                    <label class="form-check-label" for="selectAll">
+                                        S.L
+                                    </label>
+                                </div>
+                            </th>
+                            <th scope="col">Employee No</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Subject</th>
+                            <th scope="col">Attendance</th>
+                            <th scope="col">Note</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let teacher of pager.paginatedData; let i = index">
+
+                            <td>
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">
+                                        {{ ((pager.currentPage - 1) * pager.rowsPerPage + i +
+                                        1).toString().padStart(2,'0') }}
+                                    </label>
+                                </div>
+                            </td>
+
+                            <td><span class="text-primary-600">{{ teacher.admissionNo }}</span></td>
+
+                            <td>
+                                <div class="d-flex align-items-center flex-grow-1">
+                                    <img [src]="teacher.avatar" [alt]="teacher.name + ' Image'"
+                                        class="flex-shrink-0 me-12 radius-8" width="40">
+                                    <div>
+                                        <h6 class="text-md mb-0 fw-medium flex-grow-1">{{ teacher.name }}</h6>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>{{ teacher.class }}</td>
+
+                            <td>
+                                <div class="d-flex align-items-center flex-wrap gap-28">
+                                    <div class="form-check checked-primary d-flex align-items-center gap-2"
+                                        *ngFor="let option of attendanceOptions">
+                                        <input class="form-check-input" type="radio" [name]="'radio-teacher' + teacher.id"
+                                            [id]="'teacher-' + option.toLowerCase() + teacher.id" [value]="option"
+                                            [checked]="teacher.attendance === option"
+                                            (change)="updateAttendance(teacher.id, option)">
+                                        <label class="form-check-label" [for]="'teacher-' + option.toLowerCase() + teacher.id">{{
+                                            option }}</label>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <input type="text" class="form-control" placeholder="Write note..."
+                                    [value]="teacher.note" (blur)="updateNote(teacher.id, $any($event.target).value)">
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </app-pagination-table>
+        </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="mt-24 d-flex justify-content-end">
+        <button type="button" (click)="saveAttendance()"
+            class="btn btn-primary-600 px-40 py-12 radius-8 d-flex align-items-center gap-2">
+            <i class="ri-save-line"></i>
+            Save Attendance
+        </button>
+    </div>
+</div>

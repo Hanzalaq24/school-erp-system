@@ -1,0 +1,287 @@
+<app-breadcrumb mainPageTitle="Fees Discount" middleText="Fees" middleLink="/fees/collect" currentPage="Fees Discount"
+    btnText="Add Fees Discount" btnIconClass="ri-add-large-line" (btnClick)="openAddSidebar()">
+</app-breadcrumb>
+
+<div class="mt-24">
+    <div class="card h-100">
+        <div class="card-body p-0">
+            <app-pagination-table [data]="filteredFeesDiscountData" #pager>
+                <!-- Projected: Table Controls -->
+                <div table-controls class="d-flex flex-wrap align-items-center gap-16">
+                    <!-- ========== Export ========== -->
+                    <div class="dropdown">
+                        <button type="button"
+                            class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                <i class="ri-file-upload-line text-md line-height-1"></i>
+                                Export
+                            </span>
+                            <span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </span>
+                        </button>
+
+                        <ul class="dropdown-menu p-12 border bg-base shadow">
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportPDF()">
+                                    <i class="ri-file-3-line"></i>
+                                    PDF
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                    (click)="exportExcel()">
+                                    <i class="ri-file-excel-line"></i>
+                                    Excel
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ========== Search ========== -->
+                    <form class="navbar-search dt-search m-0" [formGroup]="searchControl" (submit)="$event.preventDefault()">
+                        <input type="text" class="dt-input bg-transparent radius-4" placeholder="Search..."
+                            formControlName="searchText" (input)="onSearchChange()" />
+
+                        <i class="ri-search-line icon"></i>
+                    </form>
+                </div>
+
+                <!-- Projected: Table -->
+                <table class="table bordered-table mb-0 data-table" id="dataTable" data-page-length='10'>
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">
+                                        S.L
+                                    </label>
+                                </div>
+                            </th>
+                            <th scope="col">Group Name</th>
+                            <th scope="col">Discount Type</th>
+                            <th scope="col">Discount Value</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let discount of pager.paginatedData; let i = index">
+
+                            <td>
+                                <div class="form-check style-check d-flex align-items-center">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label">
+                                        {{ ((pager.currentPage - 1) * pager.rowsPerPage + i +
+                                        1).toString().padStart(2,'0') }}
+                                    </label>
+                                </div>
+                            </td>
+
+                            <td>{{ discount.groupName }}</td>
+                            <td>{{ discount.discountType }}</td>
+                            <td><span class="fw-semibold">{{ discount.discountValue }}</span></td>
+
+                            <td>
+                                <span [class]="discount.status === 'Active'
+      ? 'bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm'
+      : 'bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm'">
+                                    {{ discount.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="text-primary-light text-xl" data-bs-toggle="dropdown"
+                                        data-bs-display="static" aria-expanded="false">
+                                        <i class="ri-more-2-fill"></i>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-menu-lg-end border p-12">
+                                        <li>
+                                            <button type="button" (click)="openEditSidebar(discount)"
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                <i class="ri-edit-2-line"></i>Edit
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" (click)="openDeleteModal(discount)"
+                                                class="dropdown-item rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-2 py-6">
+                                                <i class="ri-delete-bin-6-line"></i>Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </app-pagination-table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Sidebar -->
+<div class="my-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100 translate-x-full duration-300"
+    [class.active]="showAddSidebar">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Add New Discount</h5>
+        <button type="button" class="text-danger-600 text-lg d-flex" (click)="closeAddSidebar()">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form [formGroup]="discountForm" (ngSubmit)="submitAddDiscount()" class="d-flex flex-column p-20">
+        <div class="row g-3">
+            <div class="col-sm-12">
+                <label for="groupName" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Group Name
+                </label>
+                <input type="text" class="form-control" id="groupName" formControlName="groupName"
+                    placeholder="Enter Group Name">
+            </div>
+            <div class="col-sm-6">
+                <label for="discountType" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Discount Type
+                </label>
+                <select id="discountType" class="form-control form-select" formControlName="discountType">
+                    <option value="" disabled selected>Select Type</option>
+                    <option *ngFor="let type of discountTypes" [value]="type">{{ type }}</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="discountValue" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Discount Value
+                </label>
+                <input type="text" class="form-control" id="discountValue" formControlName="discountValue"
+                    placeholder="Ex: 10% or $50">
+            </div>
+            <div class="col-sm-12">
+                <label for="discountStatus" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Status
+                </label>
+                <select id="discountStatus" class="form-control form-select" formControlName="status">
+                    <option value="" disabled selected>Select Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="button" (click)="closeAddSidebar()"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="discountForm.invalid"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8 max-w-156-px w-100">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Edit Sidebar -->
+<div class="edit-sidebar bg-white position-fixed end-0 top-0 h-100vh overflow-y-auto z-99 max-w-700-px w-100 translate-x-full duration-300"
+    [class.active]="showEditSidebar">
+    <div class="px-20 py-12 border-bottom d-flex align-items-center justify-content-between gap-20">
+        <h5 class="text-lg mb-0">Edit Discount</h5>
+        <button type="button" class="text-danger-600 text-lg d-flex" (click)="closeEditSidebar()">
+            <i class="ri-close-large-line"></i>
+        </button>
+    </div>
+    <form [formGroup]="discountForm" (ngSubmit)="submitEditDiscount()" class="d-flex flex-column p-20"
+        *ngIf="selectedDiscount">
+        <div class="row g-3">
+            <div class="col-sm-12">
+                <label for="groupNameEdit" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Group Name
+                </label>
+                <input type="text" class="form-control" id="groupNameEdit" formControlName="groupName"
+                    placeholder="Enter Group Name">
+            </div>
+            <div class="col-sm-6">
+                <label for="discountTypeEdit" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Discount Type
+                </label>
+                <select id="discountTypeEdit" class="form-control form-select" formControlName="discountType">
+                    <option value="" disabled>Select Type</option>
+                    <option *ngFor="let type of discountTypes" [value]="type">{{ type }}</option>
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="discountValueEdit" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Discount Value
+                </label>
+                <input type="text" class="form-control" id="discountValueEdit" formControlName="discountValue"
+                    placeholder="Ex: 10% or $50">
+            </div>
+            <div class="col-sm-12">
+                <label for="discountStatusEdit" class="text-sm fw-semibold text-primary-light d-inline-block mb-8">
+                    Status
+                </label>
+                <select id="discountStatusEdit" class="form-control form-select" formControlName="status">
+                    <option value="" disabled>Select Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 mt-8">
+                    <button type="button" (click)="closeEditSidebar()"
+                        class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-md px-50 py-11 radius-8">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="discountForm.invalid"
+                        class="btn btn-primary-600 border border-primary-600 text-md px-28 py-12 radius-8">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" [class.active]="showAddSidebar || showEditSidebar || showDeleteModal"
+    (click)="closeAddSidebar(); closeEditSidebar()"></div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" [class.show]="showDeleteModal" [style.display]="showDeleteModal ? 'block' : 'none'"
+    tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content radius-16 bg-base">
+            <div class="modal-body p-24" *ngIf="discountToDelete">
+                <div class="d-flex align-items-center justify-content-between mb-24">
+                    <h6 class="mb-0">Confirm Delete</h6>
+                    <button type="button" class="text-danger-600 text-lg d-flex" (click)="closeDeleteModal()">
+                        <i class="ri-close-large-line"></i>
+                    </button>
+                </div>
+                <div class="text-center">
+                    <i class="ri-delete-bin-6-line text-danger-600 text-xxl mb-16"></i>
+                    <p class="text-secondary-light mb-24">
+                        Are you sure you want to delete discount for <strong>{{ discountToDelete.groupName }}</strong>?
+                    </p>
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <button type="button" (click)="closeDeleteModal()"
+                            class="border border-neutral-300 bg-hover-neutral-200 text-secondary-light text-md px-24 py-8 radius-8">
+                            Cancel
+                        </button>
+                        <button type="button" (click)="confirmDelete()"
+                            class="btn btn-danger-600 text-md px-24 py-8 radius-8">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

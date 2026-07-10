@@ -1,0 +1,93 @@
+.pagination .page-item.active .page-link {
+  background-color: #16a085;
+  border-color: #16a085;
+  color: #fff;
+}
+
+.pagination .page-link {
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.confirm-modal {
+  background: #fff;
+  width: 360px;
+  border-radius: 18px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.confirm-modal p {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 20px 0 30px;
+  color: #111;
+}
+
+.icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff1f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.icon-wrap i {
+  font-size: 36px;
+  color: #e74c3c;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-cancel {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: 1.5px solid #ff6b6b;
+  background: #fff;
+  color: #ff3b3b;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: #20b29b;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== Animation ===== */
+.animate-scale-in {
+  animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
